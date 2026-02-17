@@ -79,6 +79,7 @@ export function HomeMap({ baseMap, baseLayer, layerYear }: HomeMapProps) {
   }, []);
 
   // Fetch GEE tile config for selected layer + year (data clipped to Balochistan on server)
+  // On Vercel the GEE server is not deployed, so /api/gee/tiles returns HTML (SPA fallback); we detect that and show a clear message.
   useEffect(() => {
     if (!baseLayer) {
       setGeeTiles(null);
@@ -87,12 +88,19 @@ export function HomeMap({ baseMap, baseLayer, layerYear }: HomeMapProps) {
     }
     setGeeError(null);
     const params = new URLSearchParams({ layer: baseLayer, year: String(layerYear) });
-    fetch(`/api/gee/tiles?${params}`)
-      .then((r) => {
+    const geeBase = (import.meta.env.VITE_GEE_TILES_URL as string)?.trim().replace(/\/$/, '');
+    const tilesUrl = geeBase ? `${geeBase}/api/gee/tiles?${params}` : `/api/gee/tiles?${params}`;
+    fetch(tilesUrl)
+      .then(async (r) => {
+        const contentType = r.headers.get('content-type') ?? '';
+        const text = await r.text();
         if (!r.ok) throw new Error(r.statusText);
-        return r.json();
+        if (!contentType.includes('application/json') || text.trimStart().startsWith('<')) {
+          throw new Error('Layer server unavailable. LST/LULC/NDVI/NDBI layers run on a separate GEE tile server (e.g. locally). Use base map only on production, or deploy the tile server.');
+        }
+        return JSON.parse(text) as { mapid?: string; token?: string; tileUrl?: string; error?: string };
       })
-      .then((data: { mapid?: string; token?: string; tileUrl?: string; error?: string }) => {
+      .then((data) => {
         if (data.error) throw new Error(data.error);
         if (data.tileUrl) {
           setGeeTiles({ mapid: data.mapid ?? '', token: data.token ?? '', tileUrl: data.tileUrl });

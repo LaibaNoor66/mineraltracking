@@ -45,11 +45,29 @@ def init_ee():
     if _ee_initialized:
         return
     import ee
-    try:
-        ee.Initialize(project=os.environ.get("GEE_PROJECT", "urban-growth-463811"))
-    except Exception:
-        ee.Authenticate()
-        ee.Initialize(project=os.environ.get("GEE_PROJECT", "urban-growth-463811"))
+    import tempfile
+    project = os.environ.get("GEE_PROJECT", "urban-growth-463811")
+    # Production: service account from file path or from JSON in env (Render/Railway)
+    creds_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
+    json_str = os.environ.get("GEE_SERVICE_ACCOUNT_JSON")
+    if json_str and not (creds_path and os.path.isfile(creds_path)):
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
+            f.write(json_str)
+            creds_path = f.name
+    if creds_path and os.path.isfile(creds_path):
+        with open(creds_path, encoding="utf-8") as f:
+            key_data = json.load(f)
+        email = key_data.get("client_email") or key_data.get("client_id")
+        if not email:
+            raise ValueError("GEE key JSON must contain client_email or client_id")
+        credentials = ee.ServiceAccountCredentials(email=email, key_file=creds_path)
+        ee.Initialize(credentials, project=project)
+    else:
+        try:
+            ee.Initialize(project=project)
+        except Exception:
+            ee.Authenticate()
+            ee.Initialize(project=project)
     _ee_initialized = True
 
 

@@ -1,0 +1,15 @@
+# GEE tile server (LST, LULC, NDVI, NDBI, elevation) for use with the Vercel-deployed dashboard.
+# In Render: New → Web Service, connect repo, set Root Directory to "dashboard", then use this blueprint or set:
+#   Build: pip install -r server/gee_tiles/requirements.txt
+#   Start: gunicorn -w 1 -b 0.0.0.0:$PORT server.gee_tiles.app:app
+# Add env: GEE_PROJECT, GOOGLE_APPLICATION_CREDENTIALS (see server/gee_tiles/DEPLOY.md)
+services:
+  - type: web
+    name: gee-tiles
+    runtime: python
+    buildCommand: pip install -r server/gee_tiles/requirements.txt
+    startCommand: gunicorn -w 1 -b 0.0.0.0:$PORT --timeout 120 server.gee_tiles.app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11"
+    # Add GEE_PROJECT and GOOGLE_APPLICATION_CREDENTIALS in Render dashboard
