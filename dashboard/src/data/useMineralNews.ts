@@ -153,7 +153,9 @@ export function useMineralNews(): {
       }
     }
 
-    if (!apiKey || apiKey.trim() === '') {
+    // In production we use the serverless proxy (/api/news) so the key stays server-side and CORS is avoided.
+    const useProxy = import.meta.env.PROD;
+    if (!useProxy && (!apiKey || apiKey.trim() === '')) {
       setArticles([]);
       setLoading(false);
       setError(null);
@@ -163,14 +165,20 @@ export function useMineralNews(): {
     setLoading(true);
     setError(null);
     try {
-      const params = new URLSearchParams({
-        q: QUERY,
-        lang: 'en',
-        max: String(MAX_ARTICLES),
-        apikey: apiKey.trim(),
-      });
-      const res = await fetch(`https://gnews.io/api/v4/search?${params}`);
-      if (!res.ok) throw new Error(`News API error: ${res.status}`);
+      const url = useProxy
+        ? `/api/news`
+        : `https://gnews.io/api/v4/search?${new URLSearchParams({
+            q: QUERY,
+            lang: 'en',
+            max: String(MAX_ARTICLES),
+            apikey: apiKey.trim(),
+          })}`;
+      const res = await fetch(url);
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        const msg = (errBody as { error?: string })?.error ?? `News API error: ${res.status}`;
+        throw new Error(msg);
+      }
       const data = (await res.json()) as {
         articles?: Array<{
           title?: string;

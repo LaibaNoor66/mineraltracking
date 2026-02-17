@@ -84,7 +84,7 @@ export function NewsPage() {
         <div className="mx-auto max-w-5xl">
           {error && (
             <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-              {error}. Using placeholder content. Add <code className="rounded bg-amber-100 px-1">VITE_GNEWS_API_KEY</code> in .env to show live news.
+              {error}. Using placeholder content. Set <code className="rounded bg-amber-100 px-1">VITE_GNEWS_API_KEY</code> in .env (local) or in Vercel → Project → Settings → Environment Variables (deployed), then redeploy to show live news.
             </div>
           )}
           {loading ? (
@@ -106,7 +106,7 @@ export function NewsPage() {
               </div>
               {displayArticles.length === 0 ? (
                 <p className="rounded-xl border border-slate-200 bg-white p-6 text-center text-slate-600">
-                  No articles yet. Add <code className="rounded bg-slate-100 px-1">VITE_GNEWS_API_KEY</code> in .env and click Refresh to load news.
+                  No articles yet. Set <code className="rounded bg-slate-100 px-1">VITE_GNEWS_API_KEY</code> in .env (local) or in Vercel env vars and redeploy, then click Refresh to load news.
                 </p>
               ) : (
                 <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
