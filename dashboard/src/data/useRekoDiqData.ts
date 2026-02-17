@@ -77,8 +77,6 @@ function parseMiningLeaseSheet(ws: XLSX.WorkSheet): {
     if (r5 && str(r5[0])) details.push({ 'Permit No.': str(r5[0]), 'Lease Name': str(r5[1]), 'Surface Area (km²)': num(r5[2]), 'Expiry Year': str(r5[3]) });
   }
   // Coordinates: row 9 = header, row 10+ = data
-  const coordHeader = (rows[9] as unknown[]) || [];
-  const coordKeys = ['Permit No.', 'Point No.', 'Northing (UTM)', 'Easting (UTM)', 'Latitude', 'Longitude'];
   for (let i = 10; i < rows.length; i++) {
     const row = rows[i] as unknown[];
     if (!row || str(row[0]) === '' && str(row[1]) === '') continue;

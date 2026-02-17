@@ -167,10 +167,12 @@ export function DistrictsMap() {
 
   // Default: show first district in the sidebar when map loads
   useEffect(() => {
-    if (!geojson || geojson.type !== 'FeatureCollection' || !geojson.features?.length) return;
+    if (!geojson || geojson.type !== 'FeatureCollection') return;
+    const fc = geojson as unknown as { features: Feature<Geometry, DistrictProperties>[] };
+    if (!fc.features?.length) return;
     setSelectedDistrict((prev) => {
       if (prev != null) return prev;
-      const first = geojson.features[0] as Feature<Geometry, DistrictProperties>;
+      const first = fc.features[0];
       return (first.properties ?? null) as DistrictProperties;
     });
   }, [geojson]);
@@ -250,14 +252,14 @@ export function DistrictsMap() {
               onEachFeature={(feature: Feature<Geometry, DistrictProperties>, layer) => {
                 const props = feature.properties ?? {};
                 layer.on('click', () => setSelectedDistrict(props));
-                layer.on('mouseover', function () {
-                  (this as L.Path).setStyle(hoverStyle);
-                  (this as L.Path).bringToFront();
+                layer.on('mouseover', () => {
+                  (layer as L.Path).setStyle(hoverStyle);
+                  (layer as L.Path).bringToFront();
                 });
-                layer.on('mouseout', function () {
+                layer.on('mouseout', () => {
                   const isSelected =
                     selectedDistrict && (props as DistrictProperties).district === selectedDistrict.district;
-                  (this as L.Path).setStyle(isSelected ? selectedStyle : defaultStyle);
+                  (layer as L.Path).setStyle(isSelected ? selectedStyle : defaultStyle);
                 });
               }}
             />

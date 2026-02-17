@@ -20,7 +20,7 @@ function formatCell(v: unknown): string {
   return String(v);
 }
 
-function GenericTable({ rows, title }: { rows: RekoDiqSheetRow[]; title: string }) {
+function GenericTable({ rows, title: _title }: { rows: RekoDiqSheetRow[]; title: string }) {
   if (rows.length === 0) return <p className="text-sm text-slate-500">No data</p>;
   const headers = Array.from(new Set(rows.flatMap((r) => Object.keys(r)))).filter(Boolean).slice(0, 12);
   return (

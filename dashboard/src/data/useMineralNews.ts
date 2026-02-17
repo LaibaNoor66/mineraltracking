@@ -95,12 +95,6 @@ function sortBalochistanFirst(articles: MineralNewsArticle[]): MineralNewsArticl
   });
 }
 
-/** Only show articles that have a valid image URL so we can exclude broken/missing images */
-function isValidImageUrl(url: string | undefined): boolean {
-  const u = url?.trim();
-  return !!u && (u.startsWith('http://') || u.startsWith('https://'));
-}
-
 function parseArticle(item: {
   title?: string;
   description?: string;

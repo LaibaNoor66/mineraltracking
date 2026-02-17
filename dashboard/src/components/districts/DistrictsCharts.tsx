@@ -20,7 +20,6 @@ const chartWrapper = 'rounded-xl border-2 border-slate-200 bg-white p-3 shadow-s
 const chartTitle = 'mb-4 border-b-2 border-slate-200 pb-2 text-lg font-bold tracking-tight text-slate-900';
 
 const TOOLTIP_STYLE = { fontSize: 12, borderRadius: 8, border: '1px solid #e2e8f0', padding: '8px 12px' };
-const LEGEND_STYLE = { fontSize: 12 };
 
 interface DistrictsChartsProps {
   districts: District[];
@@ -70,8 +69,8 @@ export function DistrictsCharts({ districts }: DistrictsChartsProps) {
     const withWater = districts.filter((d) => d.improved_drinking_water != null && !Number.isNaN(d.improved_drinking_water));
     const withElec = districts.filter((d) => d.electricity_coverage != null && !Number.isNaN(d.electricity_coverage));
     const withGas = districts.filter((d) => d.natural_gas_coverage != null && !Number.isNaN(d.natural_gas_coverage));
-    const avg = (arr: { length: number }[], getVal: (d: District) => number) =>
-      arr.length ? arr.reduce((s, d) => s + getVal(d as District), 0) / arr.length : 0;
+    const avg = (arr: District[], getVal: (d: District) => number) =>
+      arr.length ? arr.reduce((s, d) => s + getVal(d), 0) / arr.length : 0;
     return [
       { name: 'Improved water (%)', value: avg(withWater, (d) => d.improved_drinking_water ?? 0), fill: '#0ea5e9' },
       { name: 'Electricity (%)', value: avg(withElec, (d) => d.electricity_coverage ?? 0), fill: '#8ab84a' },
