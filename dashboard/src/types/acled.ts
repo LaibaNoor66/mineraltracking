@@ -1,0 +1,34 @@
+export interface AcledEvent {
+  event_id_cnty: string;
+  event_date: string;
+  year: number;
+  time_precision: string;
+  disorder_type: string;
+  event_type: string;
+  sub_event_type: string;
+  actor1: string;
+  assoc_actor_1: string;
+  inter1: string;
+  actor2: string;
+  assoc_actor_2: string;
+  inter2: string;
+  interaction: string;
+  civilian_targeting: string;
+  iso: string;
+  region: string;
+  country: string;
+  admin1: string;
+  admin2: string;
+  admin3: string;
+  location: string;
+  latitude: number;
+  longitude: number;
+  geo_precision: string;
+  source: string;
+  source_scale: string;
+  notes: string;
+  fatalities: number;
+  tags: string;
+  timestamp: string;
+  population_best: string;
+}
