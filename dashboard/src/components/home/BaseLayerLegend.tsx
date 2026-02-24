@@ -6,7 +6,7 @@ interface BaseLayerLegendProps {
 
 const LEGENDS: Record<NonNullable<BaseLayerId>, { title: string; type: 'gradient' | 'discrete'; items: { color: string; label: string }[] }> = {
   lulc: {
-    title: 'Land Use / Land Cover (ESA WorldCover)',
+    title: 'Land Use Land Cover (ESA WorldCover)',
     type: 'discrete',
     items: [
       { color: '#006400', label: 'Tree cover' },
@@ -23,7 +23,7 @@ const LEGENDS: Record<NonNullable<BaseLayerId>, { title: string; type: 'gradient
     ],
   },
   lst: {
-    title: 'Land Surface Temperature (LST)',
+    title: 'Land Surface Temperature',
     type: 'discrete',
     items: [
       { color: '#2b83ba', label: 'Coolest (low LST)' },
@@ -34,7 +34,7 @@ const LEGENDS: Record<NonNullable<BaseLayerId>, { title: string; type: 'gradient
     ],
   },
   ndvi: {
-    title: 'NDVI (Normalized Difference Vegetation Index)',
+    title: 'Normalized Difference Vegetation Index',
     type: 'discrete',
     items: [
       { color: '#8b4513', label: 'Water / No vegetation (-1 to 0)' },
@@ -46,7 +46,7 @@ const LEGENDS: Record<NonNullable<BaseLayerId>, { title: string; type: 'gradient
     ],
   },
   ndbi: {
-    title: 'NDBI (Normalized Difference Built-up Index)',
+    title: 'Normalized Difference Built-up Index',
     type: 'discrete',
     items: [
       { color: '#2b83ba', label: 'Water / Vegetation (-1 to -0.2)' },

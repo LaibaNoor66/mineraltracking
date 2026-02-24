@@ -9,7 +9,7 @@ interface AppHeaderProps {
 export function AppHeader({ title, showBack = false, showLogo = false }: AppHeaderProps) {
   const titleBlock = (
     <div className="flex flex-col items-center justify-center">
-      <h1 className="m-0 text-2xl font-bold tracking-tight text-black sm:text-3xl">
+      <h1 className="m-0 text-2xl font-bold tracking-tight text-black sm:text-xl">
         {title}
       </h1>
     </div>
@@ -43,7 +43,7 @@ export function AppHeader({ title, showBack = false, showLogo = false }: AppHead
               <img
                 src="/mtc-logo.png"
                 alt=""
-                className="block h-[85px] w-auto max-w-[320px] object-contain object-left transition-transform duration-300 ease-in-out"
+                className="block h-[45px] w-auto max-w-[200px] object-contain object-left transition-transform duration-300 ease-in-out sm:h-[85px] sm:max-w-[320px]"
               />
             </Link>
             <div className="flex items-center gap-3 text-center">

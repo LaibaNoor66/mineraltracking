@@ -19,7 +19,7 @@ export function HomePage() {
   const [layerYear, setLayerYear] = useState(2024);
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="flex  min-h-screen flex-col bg-slate-50">
       <AppHeader title="Minerals Tracking and Consulting" showLogo />
       <TopNav />
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto md:flex-row">
