@@ -46,7 +46,7 @@ def init_ee():
         return
     import ee
     import tempfile
-    project = os.environ.get("GEE_PROJECT", "urban-growth-463811")
+    project = os.environ.get("GEE_PROJECT", "gee-flood-service")
     # Production: service account from file path or from JSON in env (Render/Railway)
     creds_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
     json_str = os.environ.get("GEE_SERVICE_ACCOUNT_JSON")

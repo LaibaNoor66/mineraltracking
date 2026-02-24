@@ -20,10 +20,10 @@ const BASE_MAPS: { id: BaseMapId; label: string }[] = [
 ];
 
 const BASE_LAYERS: { id: NonNullable<BaseLayerId>; label: string }[] = [
-  { id: 'lulc', label: 'LULC' },
-  { id: 'lst', label: 'LST' },
-  { id: 'ndvi', label: 'NDVI' },
-  { id: 'ndbi', label: 'NDBI' },
+  { id: 'lulc', label: 'Land Use Land Cover' },
+  { id: 'lst', label: 'Land Surface Temperature' },
+  { id: 'ndvi', label: 'Normalized Difference Vegetation Index' },
+  { id: 'ndbi', label: 'Normalized Difference Built-up Index' },
   { id: 'elevation', label: 'Elevation' },
 ];
 

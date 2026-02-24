@@ -10,6 +10,9 @@ Locally you can use `ee.Authenticate()` (interactive). On a server you must use 
 2. **Earth Engine** → Register the service account email in your project (Settings → Service accounts) and grant it access to the Earth Engine API. That is enough for public datasets (MODIS, ESA WorldCover, USGS SRTM); you only need extra asset grants for private or project-specific assets.
 3. Keep the JSON key secret (never commit it). You will pass it to your host via env.
 
+4. **Grant the service account permission to use the project (fixes "Caller does not have required permission")**  
+   The **caller** is the **service account** (the email in your JSON key, e.g. `gee-service-account@gee-flood-service.iam.gserviceaccount.com`), not your user. In **Google Cloud Console** → select project (e.g. `gee-flood-service`) → **IAM & Admin** → **IAM**. Find (or add) the **service account** as a principal and grant it the role **Service Usage Consumer** (`roles/serviceusage.serviceUsageConsumer`). If you only added the role to your user, the app (which runs as the service account) will still get the error. After changing IAM, wait 5–10 minutes for propagation, then retry.
+
 ## 2. Deploy to PythonAnywhere (free, no card required)
 
 1. **Sign up** at [pythonanywhere.com](https://www.pythonanywhere.com) (free account).
