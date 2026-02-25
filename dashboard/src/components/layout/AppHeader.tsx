@@ -29,7 +29,7 @@ export function AppHeader({ title, showBack = false, showLogo = false }: AppHead
             <Link
               to="/"
               aria-label="Back to main"
-              className="mr-2 inline-flex h-10 w-10 items-center justify-center rounded-lg text-xl font-bold text-black transition hover:bg-black/10 sm:h-12 sm:w-12 sm:text-3xl"
+              className="mr-2 hidden  sm:inline-flex h-10 w-10 items-center justify-center rounded-lg text-xl font-bold text-black transition hover:bg-black/10 sm:h-12 sm:w-12 sm:text-3xl"
             >
               <span aria-hidden>←</span>
             </Link>
@@ -48,7 +48,7 @@ export function AppHeader({ title, showBack = false, showLogo = false }: AppHead
             </Link>
           )}
         </div>
-        
+
         <div className="text-center sm:flex-1">
           {titleBlock}
         </div>
