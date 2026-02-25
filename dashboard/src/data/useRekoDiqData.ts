@@ -46,18 +46,32 @@ export interface RekoDiqData {
 
 function sheetToObjects(ws: XLSX.WorkSheet): RekoDiqSheetRow[] {
   const rows = XLSX.utils.sheet_to_json<unknown[]>(ws, { header: 1, defval: '' });
-  if (rows.length < 2) return [];
-  const headerRow = rows[0] as string[];
+  if (rows.length < 1) return [];
+
+  // Find the first non-empty row to use as header
+  let headerIndex = 0;
+  while (headerIndex < rows.length && (!rows[headerIndex] || (rows[headerIndex] as any[]).every(v => str(v) === ''))) {
+    headerIndex++;
+  }
+  if (headerIndex >= rows.length) return [];
+
+  const headerRow = rows[headerIndex] as string[];
   const headers = headerRow.map((h, i) => str(h) || `Col${i + 1}`);
   const result: RekoDiqSheetRow[] = [];
-  for (let i = 1; i < rows.length; i++) {
+
+  for (let i = headerIndex + 1; i < rows.length; i++) {
     const row = rows[i] as unknown[];
+    if (!row) continue;
     const obj: Record<string, unknown> = {};
+    let hasData = false;
     headers.forEach((h, j) => {
       const v = row[j];
-      if (v !== undefined && v !== null && String(v).trim() !== '') obj[h] = v;
+      if (v !== undefined && v !== null && String(v).trim() !== '') {
+        obj[h] = v;
+        hasData = true;
+      }
     });
-    if (Object.keys(obj).length > 0) result.push(obj);
+    if (hasData) result.push(obj);
   }
   return result;
 }
@@ -69,28 +83,62 @@ function parseMiningLeaseSheet(ws: XLSX.WorkSheet): {
   const rows = XLSX.utils.sheet_to_json<unknown[]>(ws, { header: 1, defval: '' });
   const details: MiningLeaseDetail[] = [];
   const coordinates: MiningLeaseCoordinate[] = [];
-  // Lease summary: row 3 = header, rows 4-5 = data (Permit No., Lease Name, Surface Area, Expiry Year)
-  if (rows.length > 5) {
-    const r4 = rows[4] as unknown[];
-    const r5 = rows[5] as unknown[];
-    if (r4 && str(r4[0])) details.push({ 'Permit No.': str(r4[0]), 'Lease Name': str(r4[1]), 'Surface Area (km²)': num(r4[2]), 'Expiry Year': str(r4[3]) });
-    if (r5 && str(r5[0])) details.push({ 'Permit No.': str(r5[0]), 'Lease Name': str(r5[1]), 'Surface Area (km²)': num(r5[2]), 'Expiry Year': str(r5[3]) });
-  }
-  // Coordinates: row 9 = header, row 10+ = data
-  for (let i = 10; i < rows.length; i++) {
+
+  // Lease summary: look for rows that looks like summary (usually starts early)
+  // Search rows 3 to 15 for something that has a permit-like string in first col
+  for (let i = 3; i < Math.min(rows.length, 16); i++) {
     const row = rows[i] as unknown[];
-    if (!row || str(row[0]) === '' && str(row[1]) === '') continue;
-    const permit = str(row[0]);
-    if (!permit) continue;
-    coordinates.push({
-      'Permit No.': permit,
-      'Point No.': num(row[1]),
-      'Northing (UTM)': num(row[2]),
-      'Easting (UTM)': num(row[3]),
-      Latitude: num(row[4]),
-      Longitude: num(row[5]),
-    });
+    if (row && str(row[0]) && (str(row[0]).includes('-') || str(row[0]).length > 2)) {
+      // Avoid headers
+      const first = str(row[0]).toLowerCase();
+      if (first.includes('permit') || first.includes('point') || first.includes('east') || first.includes('north')) continue;
+
+      details.push({
+        'Permit No.': str(row[0]),
+        'Lease Name': str(row[1]),
+        'Surface Area (km²)': num(row[2]),
+        'Expiry Year': str(row[3])
+      });
+    }
   }
+
+  // Coordinates: Usually starts after a header row that contains 'Point No.' or similar
+  let coordHeaderIndex = -1;
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i] as any[];
+    if (r && r.some(v => str(v).toLowerCase().includes('point no'))) {
+      coordHeaderIndex = i;
+      break;
+    }
+  }
+
+  if (coordHeaderIndex !== -1) {
+    const coordHeaders = rows[coordHeaderIndex] as string[];
+    for (let i = coordHeaderIndex + 1; i < rows.length; i++) {
+      const row = rows[i] as unknown[];
+      if (!row || (str(row[0]) === '' && str(row[1]) === '')) continue;
+      const permit = str(row[0]);
+      if (!permit) continue;
+
+      const coord: Record<string, any> = {
+        'Permit No.': permit,
+        'Point No.': num(row[1]),
+        'Northing (UTM)': num(row[2]),
+        'Easting (UTM)': num(row[3]),
+        Latitude: num(row[4]),
+        Longitude: num(row[5]),
+      };
+
+      for (let j = 6; j < Math.min(row.length, 15); j++) {
+        const h = str(coordHeaders[j]) || `Extra_${j}`;
+        if (row[j] != null && str(row[j]) !== '') {
+          coord[h] = row[j];
+        }
+      }
+      coordinates.push(coord as MiningLeaseCoordinate);
+    }
+  }
+
   return { details, coordinates };
 }
 
@@ -101,35 +149,41 @@ export function useRekoDiqData() {
 
   useEffect(() => {
     setLoading(true);
-    setError(null);
     fetch(XLSX_URL)
       .then((res) => {
         if (!res.ok) throw new Error(`Failed to load: ${res.status}`);
         return res.arrayBuffer();
       })
       .then((buffer) => {
-        const head = String.fromCharCode(...new Uint8Array(buffer).slice(0, 30)).toLowerCase();
-        if (head.trimStart().startsWith('<!') || head.includes('<html')) {
-          throw new Error('File not found. Ensure ' + REKO_DIQ_FILENAME + ' is in the public folder.');
-        }
         const wb = XLSX.read(buffer, { type: 'array' });
-        const miningWs = wb.Sheets['Mining Lease DetailsCoordinates'];
-        const { details: miningLeaseDetails, coordinates: miningLeaseCoordinates } = miningWs
+
+        // Helper to find sheet by loose name matching
+        const findSheet = (name: string) => {
+          const lower = name.toLowerCase().replace(/[\s_-]/g, '');
+          const key = wb.SheetNames.find(s => s.toLowerCase().replace(/[\s_-]/g, '') === lower);
+          return key ? wb.Sheets[key] : null;
+        };
+
+        const miningWs = findSheet('Mining Lease DetailsCoordinates');
+        const { details, coordinates } = miningWs
           ? parseMiningLeaseSheet(miningWs)
           : { details: [], coordinates: [] };
 
         setData({
-          companies: wb.Sheets['Companies'] ? sheetToObjects(wb.Sheets['Companies']) : [],
-          resources: wb.Sheets['Resources'] ? sheetToObjects(wb.Sheets['Resources']) : [],
-          projectValuation: wb.Sheets['Project_Valuation'] ? sheetToObjects(wb.Sheets['Project_Valuation']) : [],
-          projectStatus: wb.Sheets['Project_Status'] ? sheetToObjects(wb.Sheets['Project_Status']) : [],
-          legalDisputes: wb.Sheets['Legal Disputes'] ? sheetToObjects(wb.Sheets['Legal Disputes']) : [],
-          consultants: wb.Sheets['Consultants'] ? sheetToObjects(wb.Sheets['Consultants']) : [],
-          miningLeaseDetails,
-          miningLeaseCoordinates,
+          companies: sheetToObjects(findSheet('Companies') || wb.Sheets[wb.SheetNames[0]] || {} as any),
+          resources: sheetToObjects(findSheet('Resources') || {} as any),
+          projectValuation: sheetToObjects(findSheet('Project Valuation') || findSheet('Valuation') || {} as any),
+          projectStatus: sheetToObjects(findSheet('Project Status') || findSheet('Status') || {} as any),
+          legalDisputes: sheetToObjects(findSheet('Legal Disputes') || findSheet('Legal') || {} as any),
+          consultants: sheetToObjects(findSheet('Consultants') || {} as any),
+          miningLeaseDetails: details,
+          miningLeaseCoordinates: coordinates,
         });
       })
-      .catch((err) => setError(err instanceof Error ? err : new Error(String(err))))
+      .catch((err) => {
+        console.error('Excel Load Error:', err);
+        setError(err instanceof Error ? err : new Error(String(err)));
+      })
       .finally(() => setLoading(false));
   }, []);
 

@@ -3,6 +3,9 @@ import { MapContainer, TileLayer, GeoJSON, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import type { GeoJsonObject, Feature, Geometry } from 'geojson';
 
+import { type BaseMapId, BASE_MAP_URL_RECORD } from '../../types/map';
+import { BaseMapSelector } from '../map/BaseMapSelector';
+
 const DISTRICTS_GEOJSON_URL = '/Districts.geojson';
 const BALOCHISTAN_BOUNDS: L.LatLngBoundsLiteral = [
   [24.9, 60.8],
@@ -153,6 +156,7 @@ export function DistrictsMap() {
   const [geojson, setGeojson] = useState<GeoJsonObject | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selectedDistrict, setSelectedDistrict] = useState<DistrictProperties | null>(null);
+  const [baseMap, setBaseMap] = useState<BaseMapId>('google-terrain');
 
   useEffect(() => {
     setError(null);
@@ -194,21 +198,21 @@ export function DistrictsMap() {
   }
 
   const defaultStyle = {
-    color: '#8ab84a',
+    color: '#4f46e5',
     weight: 1.5,
-    fillColor: '#9cb86c',
-    fillOpacity: 0.35,
+    fillColor: '#6366f1',
+    fillOpacity: 0.25,
   };
   const hoverStyle = {
     ...defaultStyle,
     weight: 2.5,
-    fillOpacity: 0.55,
+    fillOpacity: 0.45,
   };
   const selectedStyle = {
     ...defaultStyle,
-    weight: 2.5,
+    weight: 3,
     fillOpacity: 0.5,
-    fillColor: '#8ab84a',
+    fillColor: '#4f46e5',
   };
 
   return (
@@ -227,6 +231,7 @@ export function DistrictsMap() {
       </div>
       <div className="flex min-h-[320px] shrink-0 flex-col gap-4 overflow-visible sm:min-h-[400px] lg:h-[520px] lg:min-h-[440px] lg:max-h-[80vh] lg:flex-row">
         <div className="relative min-h-[280px] min-w-0 flex-1 overflow-visible rounded-[14px] border border-slate-200/90 shadow-[0_2px_8px_rgba(0,0,0,0.04)] [&_.leaflet-interactive]:cursor-pointer sm:min-h-[360px]">
+          <BaseMapSelector current={baseMap} onChange={setBaseMap} />
           <MapContainer
             center={[28.5, 65.5]}
             zoom={6}
@@ -237,8 +242,8 @@ export function DistrictsMap() {
           >
             <FitBounds geojson={geojson} />
             <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              attribution={BASE_MAP_URL_RECORD[baseMap].attribution}
+              url={BASE_MAP_URL_RECORD[baseMap].url}
             />
             <GeoJSON
               key="districts"
@@ -264,6 +269,14 @@ export function DistrictsMap() {
               }}
             />
           </MapContainer>
+          <div className="absolute bottom-4 left-4 z-[1000] rounded-lg border border-slate-200/90 bg-white/95 px-3 py-2.5 shadow-lg backdrop-blur-sm sm:left-auto sm:right-4">
+            <ul className="space-y-1.5 text-[0.8125rem]">
+              <li className="flex items-center gap-2 font-bold text-slate-800">
+                <span className="h-3 w-3 shrink-0 rounded-sm border-2 border-indigo-700 bg-indigo-500/30" />
+                District Boundary
+              </li>
+            </ul>
+          </div>
         </div>
         <aside className="flex min-h-[280px] w-full shrink-0 flex-col overflow-hidden lg:h-full lg:min-h-0 lg:w-[340px] xl:w-[380px]">
           <DistrictSidePanel district={selectedDistrict} />

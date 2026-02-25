@@ -2,10 +2,10 @@ import { NavLink } from 'react-router-dom';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
-  { to: '/hydrology', label: 'Water & Reko Diq' },
-  { to: '/districts', label: 'District profiles' },
-  { to: '/dashboard', label: 'Events' },
-  { to: '/news', label: 'Mineral news' },
+  { to: '/hydrology', label: 'Water' },
+  { to: '/districts', label: 'Demographics' },
+  { to: '/dashboard', label: 'Incidents' },
+  { to: '/news', label: 'Mineral News' },
 ] as const;
 
 export function TopNav() {

@@ -76,7 +76,7 @@ export function NewsPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
-      <AppHeader title="Mineral resources news" showBack />
+      <AppHeader title="Mineral Resources News" showBack />
       <TopNav />
       <div className="border-b-2 border-slate-200 bg-white" aria-hidden />
 

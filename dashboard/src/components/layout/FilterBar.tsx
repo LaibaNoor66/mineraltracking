@@ -46,12 +46,24 @@ export function FilterBar() {
     return { years, disorderTypes, eventTypes, locations };
   }, [allEvents]);
 
-  const toggleYear = (y: number) => {
-    setFilters((prev) => ({
-      ...prev,
-      years: prev.years.includes(y) ? prev.years.filter((x) => x !== y) : [...prev.years, y],
-    }));
+  const handleYearSelect = (y: number) => {
+    setFilters((prev) => {
+      // If no start year, or already have a full range, start a new single-year selection
+      if (prev.startYear === null || (prev.startYear !== null && prev.endYear !== null && prev.startYear !== prev.endYear)) {
+        return { ...prev, startYear: y, endYear: y };
+      }
+      
+      // If we have a single year selected, make this the second point of the range
+      const start = Math.min(prev.startYear, y);
+      const end = Math.max(prev.startYear, y);
+      return { ...prev, startYear: start, endYear: end };
+    });
   };
+
+  const setQuickRange = (start: number | null, end: number | null) => {
+    setFilters(prev => ({ ...prev, startYear: start, endYear: end }));
+  };
+
   const toggleDisorder = (t: string) => {
     setFilters((prev) => ({
       ...prev,
@@ -79,7 +91,8 @@ export function FilterBar() {
 
   const clearAll = () => {
     setFilters({
-      years: [],
+      startYear: null,
+      endYear: null,
       disorderTypes: [],
       eventTypes: [],
       locations: [],
@@ -91,17 +104,25 @@ export function FilterBar() {
   };
 
   const hasActiveFilters =
-    filters.years.length > 0 ||
+    filters.startYear !== null ||
+    filters.endYear !== null ||
     filters.disorderTypes.length > 0 ||
     filters.eventTypes.length > 0 ||
     filters.locations.length > 0;
 
-  const yearLabel =
-    filters.years.length === 0
-      ? 'All years'
-      : filters.years.length === options.years.length
-        ? 'All years'
-        : `${filters.years.sort((a, b) => a - b).join(', ')}`;
+  const yearLabel = useMemo(() => {
+    const minYear = options.years[0];
+    const maxYear = options.years[options.years.length - 1];
+    
+    if (filters.startYear === null && filters.endYear === null) return 'All Time';
+    
+    const start = filters.startYear ?? minYear;
+    const end = filters.endYear ?? maxYear;
+    
+    if (start === end) return `${start}`;
+    if (start === minYear && end === maxYear) return 'All Time';
+    return `${start} — ${end}`;
+  }, [filters.startYear, filters.endYear, options.years]);
 
   const disorderLabel =
     filters.disorderTypes.length === 0
@@ -195,27 +216,88 @@ export function FilterBar() {
           refEl={yearRef}
           open={yearOpen}
           setOpen={setYearOpen}
-          label="Year"
+          label="Time Period"
           value={yearLabel}
         >
-          <div className="flex flex-col overflow-y-auto max-h-60">
-            {options.years.map((y) => (
-              <button
-                key={y}
-                type="button"
-                className={`${optionBase} ${filters.years.length === 0 || filters.years.includes(y) ? optionSelected : ''}`}
-                onClick={() => toggleYear(y)}
+          <div className="flex w-[320px] flex-col gap-5 p-1 animate-in fade-in slide-in-from-top-2 duration-200">
+            {/* Quick Select Buttons */}
+            <div>
+              <span className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Quick Ranges</span>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { label: 'All Time', range: [null, null] },
+                  { label: 'Last 10Y', range: [2015, 2024] },
+                  { label: '2020s', range: [2020, 2024] },
+                  { label: '2010s', range: [2010, 2019] },
+                ].map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => setQuickRange(preset.range[0] as any, preset.range[1] as any)}
+                    className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-slate-600 transition-all hover:bg-indigo-600 hover:text-white"
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Range Grid */}
+            <div>
+              <div className="mb-2 flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Select Range</span>
+                <span className="text-[10px] italic text-indigo-500 font-medium">Click start, then end year</span>
+              </div>
+              <div className="grid grid-cols-4 gap-1.5">
+                {options.years.map((y) => {
+                  const isStart = filters.startYear === y;
+                  const isEnd = filters.endYear === y;
+                  const isInRange = filters.startYear !== null && filters.endYear !== null && y > filters.startYear && y < filters.endYear;
+                  
+                  return (
+                    <button
+                      key={y}
+                      type="button"
+                      onClick={() => handleYearSelect(y)}
+                      className={`relative flex h-10 items-center justify-center rounded-lg text-xs font-bold transition-all
+                        ${isStart || isEnd 
+                          ? 'z-10 bg-indigo-600 text-white shadow-lg scale-105' 
+                          : isInRange 
+                            ? 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100' 
+                            : 'bg-white text-slate-600 border border-slate-100 hover:border-indigo-200 hover:bg-slate-50'
+                        }`}
+                    >
+                      {y}
+                      {isStart && filters.startYear !== filters.endYear && (
+                        <div className="absolute -right-1 z-[-1] h-10 w-4 bg-indigo-50" />
+                      )}
+                      {isEnd && filters.startYear !== filters.endYear && (
+                        <div className="absolute -left-1 z-[-1] h-10 w-4 bg-indigo-50" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            
+            <div className="flex items-center justify-between border-t border-slate-100 pt-3">
+              <div className="text-[11px] text-slate-400">
+                Selected: <span className="font-bold text-indigo-600">{yearLabel}</span>
+              </div>
+              <button 
+                onClick={() => setQuickRange(null, null)}
+                className="text-[11px] font-bold text-slate-400 hover:text-red-500"
               >
-                {y}
+                Reset
               </button>
-            ))}
+            </div>
           </div>
         </Group>
         <Group
           refEl={disorderRef}
           open={disorderOpen}
           setOpen={setDisorderOpen}
-          label="Disorder type"
+          label="Disorder Type"
           value={disorderLabel}
         >
           <div className="flex flex-col max-h-60 overflow-y-auto">

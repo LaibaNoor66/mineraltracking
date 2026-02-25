@@ -10,6 +10,7 @@ export interface HydrologyRecord {
   'Settlement Name': string;
   'Type of Water Source': string;
   Status: string;
+  DateCaptured: string;
   Latitude: number | null;
   Longitude: number | null;
 }

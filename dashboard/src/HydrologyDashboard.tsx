@@ -107,6 +107,7 @@ export function HydrologyDashboard() {
           <HydrologyMap
             records={categoryFilter === 'Reko Diq' ? [] : filteredRecords}
             miningLeaseCoordinates={showMiningLeaseOnMap ? (rekoDiqData?.miningLeaseCoordinates ?? []) : []}
+            rekoDiqData={rekoDiqData}
           />
         </div>
         <aside className="flex min-h-[420px] w-full flex-col overflow-y-auto pt-4 sm:min-h-[520px] lg:min-h-[600px] lg:pt-14">

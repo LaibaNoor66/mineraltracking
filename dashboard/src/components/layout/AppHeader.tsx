@@ -9,7 +9,7 @@ interface AppHeaderProps {
 export function AppHeader({ title, showBack = false, showLogo = false }: AppHeaderProps) {
   const titleBlock = (
     <div className="flex flex-col items-center justify-center">
-      <h1 className="m-0 text-2xl font-bold tracking-tight text-black sm:text-xl">
+      <h1 className="m-0 text-lg font-bold tracking-tight text-black sm:text-xl ">
         {title}
       </h1>
     </div>
@@ -23,38 +23,38 @@ export function AppHeader({ title, showBack = false, showLogo = false }: AppHead
         boxShadow: '0 4px 12px rgba(0,0,0,0.12)',
       }}
     >
-      <div className="flex items-center justify-center gap-4">
-        {showBack && (
-          <Link
-            to="/"
-            aria-label="Back to main"
-            className="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg p-0 text-2xl font-bold text-black transition hover:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07406b] sm:left-5 sm:h-12 sm:w-12 sm:text-3xl"
-          >
-            <span aria-hidden>←</span>
-          </Link>
-        )}
-        {showLogo ? (
-          <>
+      <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-between sm:gap-4">
+        <div className="flex items-center">
+          {showBack && (
+            <Link
+              to="/"
+              aria-label="Back to main"
+              className="mr-2 inline-flex h-10 w-10 items-center justify-center rounded-lg text-xl font-bold text-black transition hover:bg-black/10 sm:h-12 sm:w-12 sm:text-3xl"
+            >
+              <span aria-hidden>←</span>
+            </Link>
+          )}
+          {showLogo && (
             <Link
               to="/"
               aria-label="Home"
-              className="absolute left-3 top-1/2 flex -translate-y-1/2 items-center no-underline transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07406b] sm:left-5"
+              className="flex items-center no-underline transition hover:opacity-90"
             >
               <img
                 src="/mtc-logo.png"
-                alt=""
-                className="block h-[45px] w-auto max-w-[200px] object-contain object-left transition-transform duration-300 ease-in-out sm:h-[85px] sm:max-w-[320px]"
+                alt="Logo"
+                className="h-[35px] w-auto transition-transform duration-300 sm:h-[65px]"
               />
             </Link>
-            <div className="flex items-center gap-3 text-center">
-              {titleBlock}
-            </div>
-          </>
-        ) : (
-          <div className="flex items-center gap-3 text-center">
-            {titleBlock}
-          </div>
-        )}
+          )}
+        </div>
+        
+        <div className="text-center sm:flex-1">
+          {titleBlock}
+        </div>
+
+        {/* Empty spacer for desktop symmetry if needed, or place other actions here */}
+        <div className="hidden w-[45px] sm:block sm:w-[65px]"></div>
       </div>
     </header>
   );

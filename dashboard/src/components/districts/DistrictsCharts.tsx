@@ -60,7 +60,7 @@ export function DistrictsCharts({ districts }: DistrictsChartsProps) {
     return [
       { name: 'Hospital beds', value: totalBeds, fill: '#8ab84a' },
       { name: 'RHCs', value: totalRHC, fill: '#10b981' },
-      { name: 'BHUs', value: totalBHU, fill: '#8b5cf6' },
+      { name: 'BHUs', value: totalBHU, fill: '#3b82f6' },
       { name: 'Dispensaries', value: totalDisp, fill: '#f59e0b' },
     ].filter((d) => d.value > 0);
   }, [districts]);
@@ -81,7 +81,7 @@ export function DistrictsCharts({ districts }: DistrictsChartsProps) {
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <div className={chartWrapper}>
-        <h3 className={chartTitle}>Population by district (top 12)</h3>
+        <h3 className={chartTitle}>Population by District (Top 12)</h3>
         <ResponsiveContainer width="100%" height={280}>
           <BarChart data={populationData} margin={{ top: 12, right: 16, left: 8, bottom: 8 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" strokeWidth={1.5} vertical={false} />
@@ -98,7 +98,7 @@ export function DistrictsCharts({ districts }: DistrictsChartsProps) {
       </div>
 
       <div className={chartWrapper}>
-        <h3 className={chartTitle}>Literacy rate by district (top 10)</h3>
+        <h3 className={chartTitle}>Literacy Rate by District (Top 10)</h3>
         <ResponsiveContainer width="100%" height={320}>
           <LineChart data={literacyData} margin={{ top: 12, right: 16, left: 8, bottom: 24 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" strokeWidth={1.5} vertical={false} />
@@ -119,7 +119,7 @@ export function DistrictsCharts({ districts }: DistrictsChartsProps) {
 
       {healthPieData.length > 0 && (
         <div className={chartWrapper}>
-          <h3 className={chartTitle}>Health facilities (count)</h3>
+          <h3 className={chartTitle}>Health Facilities (Count)</h3>
           <ResponsiveContainer width="100%" height={260}>
             <PieChart>
               <Pie
@@ -145,7 +145,7 @@ export function DistrictsCharts({ districts }: DistrictsChartsProps) {
 
       {infrastructureData.length > 0 && (
         <div className={chartWrapper}>
-          <h3 className={chartTitle}>Infrastructure (avg. coverage %)</h3>
+          <h3 className={chartTitle}>Infrastructure (Avg. Coverage %)</h3>
           <ResponsiveContainer width="100%" height={260}>
             <BarChart
               data={infrastructureData}

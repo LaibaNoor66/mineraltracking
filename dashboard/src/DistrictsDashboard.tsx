@@ -56,7 +56,7 @@ export function DistrictsDashboard() {
 
   if (loading) {
     return (
-      <DashboardLayout title="Balochistan Districts" >
+      <DashboardLayout title="Demographics" >
         <div className="space-y-6">
           <div className="flex gap-4">
             {[1, 2, 3, 4, 5].map((i) => (
@@ -71,7 +71,7 @@ export function DistrictsDashboard() {
 
   if (error) {
     return (
-      <DashboardLayout title="Balochistan Districts" >
+      <DashboardLayout title="Demographics" >
         <div className="rounded-xl border border-red-200 bg-red-50 px-6 py-8 text-center">
           <p className="font-semibold text-red-700">Failed to load district data</p>
           <p className="mt-2 text-sm text-red-600">{error.message}</p>
@@ -88,7 +88,7 @@ export function DistrictsDashboard() {
   }
 
   return (
-    <DashboardLayout title="Balochistan Districts" >
+    <DashboardLayout title="Demographics" >
       <DistrictsFilters
         filters={filters}
         onFiltersChange={setFilters}

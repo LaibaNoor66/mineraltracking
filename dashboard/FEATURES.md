@@ -52,12 +52,12 @@ This document describes what each part of the application does and what the user
   - Show summary metrics for water points and related indicators.
 
 - **Map**
-  - Displays water points by category (Community, Security, Mining); each category is visually distinct.
+  - Displays Water Points by Category (Community, Security, Mining); each category is visually distinct.
   - Reko Diq / mining lease area is shown when “All” or “Reko Diq” is selected.
   - Base map: OpenStreetMap.
 
 - **Charts**
-  - Water points by category (pie or bar).
+  - Water Points by Category (pie or bar).
   - Water points by type of water source.
   - Other hydrology visualizations as configured.
 
@@ -69,7 +69,7 @@ This document describes what each part of the application does and what the user
   - Dedicated block showing Reko Diq project–related data and context.
 
 - **Mineral news sidebar**
-  - Shows “Mineral resources news” with latest headlines (from GNews).
+  - Shows “Mineral Resources News” with latest headlines (from GNews).
   - Each item links to the full article; “See all” goes to the news page.
   - If an article has no image or the image fails to load, a “News” placeholder is shown.
 
@@ -91,10 +91,10 @@ This document describes what each part of the application does and what the user
   - Tooltips explain what each metric means.
 
 - **Charts**
-  - **Population by district (top 12)** — Bar chart of population by district.
-  - **Literacy rate by district (top 10)** — Line chart with Overall, Male, and Female literacy.
-  - **Health facilities (count)** — Donut: Hospital beds, RHCs, BHUs, Dispensaries.
-  - **Infrastructure (avg. coverage %)** — Horizontal bars: Improved water %, Electricity %, Natural gas %.
+  - **Population by District (Top 12)** — Bar chart of population by district.
+  - **Literacy Rate by District (Top 10)** — Line chart with Overall, Male, and Female literacy.
+  - **Health Facilities (Count)** — Donut: Hospital beds, RHCs, BHUs, Dispensaries.
+  - **Infrastructure (Avg. Coverage %)** — Horizontal bars: Improved water %, Electricity %, Natural gas %.
 
 - **Interactive map**
   - Districts from GeoJSON (e.g. `Districts.geojson`).
@@ -129,7 +129,7 @@ This document describes what each part of the application does and what the user
 - **Charts**
   - **Events over time** — Time series (e.g. by year).
   - **Fatalities over time**
-  - **Disorder type** — Pie or similar breakdown.
+  - **Disorder Type** — Pie or similar breakdown.
   - Map and “events over time” chart are given more space; chart has fixed height for readability.
 
 - **Events table**
