@@ -6,7 +6,7 @@ const chartWrapper = 'rounded-xl border border-slate-200/90 bg-white p-5 shadow-
 const chartTitle = 'mb-4 border-b border-slate-200 pb-2 text-lg font-bold tracking-tight text-slate-900';
 
 const TOOLTIP_STYLE = { fontSize: 12, borderRadius: 8, border: '1px solid #e2e8f0' };
-const COLORS = ['#6366f1', '#8b5cf6', '#10b981', '#f59e0b', '#ec4899', '#ef4444'];
+const COLORS = ['#6366f1', '#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#ef4444'];
 
 /** Exclude numeric/coordinate values wrongly parsed as type (e.g. Northing). */
 function isRealCategory(value: string): boolean {
@@ -19,7 +19,7 @@ function isRealCategory(value: string): boolean {
 
 interface HydrologyChartsProps {
   records: HydrologyRecord[];
-  /** Show "Water points by category" chart only when filter is All or Reko Diq */
+  /** Show "Water Points by Category" chart only when filter is All or Reko Diq */
   showCategoryChart?: boolean;
   /** Single-column layout for sidebar (next to map) */
   sidebar?: boolean;
@@ -27,10 +27,10 @@ interface HydrologyChartsProps {
 
 const OTHER_THRESHOLD = 2; // group types with count <= this into "Other"
 const CATEGORY_COLORS: Record<string, string> = {
-  Community: '#6366f1',
-  Security: '#8b5cf6',
-  Mining: '#14b8a6',
-  Other: '#94a3b8',
+  Community: '#22c55e', // Green
+  Security: '#f97316',  // Orange
+  Mining: '#9333ea',    // Purple
+  Other: '#64748b',     // Slate
 };
 
 const CHART_HEIGHT = 260;
@@ -99,7 +99,7 @@ export function HydrologyCharts({ records, showCategoryChart = true, sidebar = f
     <div className={sidebar ? 'flex flex-col gap-4' : 'grid gap-6 md:grid-cols-2'}>
       {showCategoryChart && categoryData.length > 0 && (
         <div className={chartWrapper}>
-          <h3 className={chartTitle}>Water points by category</h3>
+          <h3 className={chartTitle}>Water Points by Category</h3>
           <ResponsiveContainer width="100%" height={chartHeight}>
             <BarChart data={categoryData} margin={{ top: 8, right: 8, left: 8, bottom: 8 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.25)" vertical={false} />
@@ -118,7 +118,7 @@ export function HydrologyCharts({ records, showCategoryChart = true, sidebar = f
 
       {settlementData.length > 0 && (
         <div className={chartWrapper}>
-          <h3 className={chartTitle}>Water points by settlement (top 10)</h3>
+          <h3 className={chartTitle}>Water Points by Settlement (Top 10)</h3>
           <ResponsiveContainer width="100%" height={chartHeight}>
             <BarChart data={settlementData} margin={{ top: 8, right: 8, left: 8, bottom: 8 }} layout="vertical">
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.25)" horizontal={false} />
@@ -132,7 +132,7 @@ export function HydrologyCharts({ records, showCategoryChart = true, sidebar = f
       )}
 
       <div className={chartWrapper}>
-        <h3 className={chartTitle}>Type of water point</h3>
+        <h3 className={chartTitle}>Type of Water Points</h3>
         <ResponsiveContainer width="100%" height={chartHeight}>
           {typeData.length === 0 ? (
             <div className="flex h-full items-center justify-center text-sm text-slate-500">
@@ -169,11 +169,18 @@ export function HydrologyCharts({ records, showCategoryChart = true, sidebar = f
       </div>
 
       <div className={chartWrapper}>
-        <h3 className={chartTitle}>Point status</h3>
+        <h3 className={chartTitle}>Point Status</h3>
         <ResponsiveContainer width="100%" height={chartHeight}>
-          <BarChart data={statusData} margin={{ top: 8, right: 8, left: 8, bottom: 8 }}>
+          <BarChart data={statusData} margin={{ top: 8, right: 8, left: 8, bottom: 40 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.25)" vertical={false} />
-            <XAxis dataKey="status" tick={{ fontSize: 11 }} stroke="#94a3b8" />
+            <XAxis 
+              dataKey="status" 
+              tick={{ fontSize: 10, dy: 10 }} 
+              stroke="#94a3b8" 
+              angle={-30} 
+              textAnchor="end" 
+              height={50} 
+            />
             <YAxis tick={{ fontSize: 11 }} stroke="#94a3b8" allowDecimals={false} />
             <Tooltip contentStyle={TOOLTIP_STYLE} formatter={(v: number | undefined) => [v ?? 0, 'Count']} />
             <Bar dataKey="count" fill="#8b5cf6" radius={[6, 6, 0, 0]} name="Sources" />

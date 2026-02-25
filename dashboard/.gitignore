@@ -25,3 +25,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Data files
+dashboard/public/*.geojson
+dashboard/public/*.xlsx
+dashboard/roads 2/
+dashboard/roads_temp/
+

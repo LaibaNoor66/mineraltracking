@@ -2,7 +2,8 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from 're
 import type { AcledEvent } from '../types/acled';
 
 export interface Filters {
-  years: number[];
+  startYear: number | null;
+  endYear: number | null;
   disorderTypes: string[];
   eventTypes: string[];
   locations: string[];
@@ -22,7 +23,8 @@ const FilterContext = createContext<FilterContextValue | null>(null);
 
 function applyFilters(events: AcledEvent[], filters: Filters): AcledEvent[] {
   return events.filter((e) => {
-    if (filters.years.length && !filters.years.includes(e.year)) return false;
+    if (filters.startYear !== null && e.year < filters.startYear) return false;
+    if (filters.endYear !== null && e.year > filters.endYear) return false;
     if (filters.disorderTypes.length && !filters.disorderTypes.includes(e.disorder_type)) return false;
     if (filters.eventTypes.length && !filters.eventTypes.includes(e.event_type)) return false;
     const loc = e.location?.trim() || '';
@@ -39,7 +41,8 @@ export function FilterProvider({
   events: AcledEvent[];
 }) {
   const [filters, setFilters] = useState<Filters>({
-    years: [],
+    startYear: null,
+    endYear: null,
     disorderTypes: [],
     eventTypes: [],
     locations: [],

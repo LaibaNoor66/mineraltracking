@@ -16,9 +16,9 @@ export function TopLocationsChart() {
     <div className={chartWrapper}>
       <h3 className={chartTitle}>Events by location</h3>
       <ResponsiveContainer width="100%" height={260}>
-        <BarChart data={data} margin={{ top: 8, right: 8, left: 8, bottom: 8 }}>
+        <BarChart data={data} margin={{ top: 8, right: 8, left: 8, bottom: 40 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.25)" vertical={false} />
-          <XAxis dataKey="location" tick={{ fontSize: 11 }} stroke="#94a3b8" angle={-25} textAnchor="end" height={60} />
+          <XAxis dataKey="location" tick={{ fontSize: 10 }} stroke="#94a3b8" angle={-45} textAnchor="end" height={60} interval="preserveStartEnd" />
           <YAxis tick={{ fontSize: 11 }} stroke="#94a3b8" allowDecimals={false} />
           <Tooltip contentStyle={{ fontSize: 12, borderRadius: 8, border: '1px solid #e2e8f0' }} />
           <Bar dataKey="count" fill="#8b5cf6" radius={[6, 6, 0, 0]} name="Events" />

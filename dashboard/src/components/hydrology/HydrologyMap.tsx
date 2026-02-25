@@ -1,9 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
-import { MapContainer, TileLayer, GeoJSON, CircleMarker, Popup, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, GeoJSON, CircleMarker, Popup, useMap, Polygon } from 'react-leaflet';
 import L from 'leaflet';
 import type { GeoJsonObject } from 'geojson';
 import type { HydrologyRecord } from '../../types/hydrology';
-import type { MiningLeaseCoordinate } from '../../data/useRekoDiqData';
+import type { MiningLeaseCoordinate, RekoDiqData } from '../../data/useRekoDiqData';
+import { RekoDiqPopup } from '../home/RekoDiqPopup';
+
+import { type BaseMapId, BASE_MAP_URL_RECORD } from '../../types/map';
+import { BaseMapSelector } from '../map/BaseMapSelector';
 
 const BALOCHISTAN_BOUNDS: L.LatLngBoundsLiteral = [
   [24.9, 60.8],
@@ -11,10 +15,10 @@ const BALOCHISTAN_BOUNDS: L.LatLngBoundsLiteral = [
 ];
 
 const CATEGORY_COLORS: Record<string, { color: string; fill: string }> = {
-  Community: { color: '#0891b2', fill: '#22d3ee' },
-  Security: { color: '#0284c7', fill: '#38bdf8' },
-  Mining: { color: '#d97706', fill: '#fbbf24' },
-  Other: { color: '#64748b', fill: '#94a3b8' },
+  Community: { color: '#16a34a', fill: '#22c55e' }, // Green
+  Security: { color: '#ea580c', fill: '#f97316' },  // Orange
+  Mining: { color: '#7e22ce', fill: '#9333ea' },    // Purple
+  Other: { color: '#475569', fill: '#64748b' },     // Slate
 };
 
 const MINING_LEASE_STYLE = { color: '#b91c1c', fill: '#ef4444', fillOpacity: 0.9 };
@@ -31,10 +35,12 @@ function FitMapToBalochistan() {
 interface HydrologyMapProps {
   records: HydrologyRecord[];
   miningLeaseCoordinates?: MiningLeaseCoordinate[];
+  rekoDiqData?: RekoDiqData | null;
 }
 
-export function HydrologyMap({ records, miningLeaseCoordinates = [] }: HydrologyMapProps) {
+export function HydrologyMap({ records, miningLeaseCoordinates = [], rekoDiqData }: HydrologyMapProps) {
   const [boundaryGeoJson, setBoundaryGeoJson] = useState<GeoJsonObject | null>(null);
+  const [baseMap, setBaseMap] = useState<BaseMapId>('google-terrain');
 
   useEffect(() => {
     fetch('/balochistan_boundary.geojson')
@@ -55,17 +61,17 @@ export function HydrologyMap({ records, miningLeaseCoordinates = [] }: Hydrology
     [records]
   );
 
-  const leasePointsWithCoords = useMemo(
-    () =>
-      miningLeaseCoordinates.filter(
-        (c) =>
-          c.Latitude != null &&
-          c.Longitude != null &&
-          Number.isFinite(c.Latitude) &&
-          Number.isFinite(c.Longitude)
-      ),
-    [miningLeaseCoordinates]
-  );
+  const rekoDiqPolygons = useMemo(() => {
+    if (!miningLeaseCoordinates.length) return [];
+    const grouped = new Map<string, [number, number][]>();
+    miningLeaseCoordinates.forEach(c => {
+      if (c.Latitude == null || c.Longitude == null) return;
+      const permit = c['Permit No.'];
+      if (!grouped.has(permit)) grouped.set(permit, []);
+      grouped.get(permit)!.push([c.Latitude, c.Longitude]);
+    });
+    return Array.from(grouped.entries());
+  }, [miningLeaseCoordinates]);
 
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
@@ -75,6 +81,7 @@ export function HydrologyMap({ records, miningLeaseCoordinates = [] }: Hydrology
         </h3>
       </div>
       <div className="relative min-h-[280px] min-w-0 flex-1 overflow-hidden rounded-[14px] border border-slate-200/90 shadow-[0_2px_8px_rgba(0,0,0,0.04)] sm:min-h-[360px]">
+        <BaseMapSelector current={baseMap} onChange={setBaseMap} />
         <MapContainer
           center={[28.5, 65.5]}
           zoom={6}
@@ -84,8 +91,8 @@ export function HydrologyMap({ records, miningLeaseCoordinates = [] }: Hydrology
           maxBoundsViscosity={1}
         >
           <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            attribution={BASE_MAP_URL_RECORD[baseMap].attribution}
+            url={BASE_MAP_URL_RECORD[baseMap].url}
           />
           {boundaryGeoJson && (
             <GeoJSON
@@ -94,32 +101,41 @@ export function HydrologyMap({ records, miningLeaseCoordinates = [] }: Hydrology
             />
           )}
           <FitMapToBalochistan />
-          {leasePointsWithCoords.map((c, i) => (
-            <CircleMarker
-              key={`lease-${c['Permit No.']}-${c['Point No.']}-${i}`}
-              center={[c.Latitude!, c.Longitude!]}
-              radius={6}
-              pathOptions={{
-                color: MINING_LEASE_STYLE.color,
-                weight: 2,
-                fillColor: MINING_LEASE_STYLE.fill,
-                fillOpacity: MINING_LEASE_STYLE.fillOpacity,
-              }}
-            >
-              <Popup>
-                <div className="min-w-[180px] text-sm">
-                  <span className="inline-block rounded bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800">
-                    Reko Diq lease boundary
-                  </span>
-                  <div className="mt-2 font-semibold text-slate-900">{c['Permit No.']}</div>
-                  {c['Point No.'] != null && <div className="mt-0.5 text-slate-600">Point {c['Point No.']}</div>}
-                  <div className="mt-1 text-[0.75rem] text-slate-500">
-                    {c.Latitude?.toFixed(5)}, {c.Longitude?.toFixed(5)}
-                  </div>
-                </div>
-              </Popup>
-            </CircleMarker>
-          ))}
+
+          {rekoDiqPolygons.map(([permit, positions]) => {
+            const p = permit.toUpperCase().replace(/\s/g, '');
+            let color = '#d97706'; // default gold
+            if (p.includes('ML-19')) color = '#f59e0b';  // Orange/Amber (Reko Diq)
+            if (p.includes('ML-20')) color = '#0d9488';  // Teal (Reko Diq H4)
+            if (p.includes('SL-211')) color = '#2563eb'; // Blue (Large exploration)
+            if (p.includes('EL-249')) color = '#dc2626'; // Red (Side block)
+            if (p.includes('EL-250') || p.includes('ML-')) {
+              if (!p.includes('19') && !p.includes('20')) color = '#9333ea'; // Purple/Maroon for others
+            }
+
+            return (
+              <Polygon
+                key={`lease-${permit}`}
+                positions={positions}
+                pathOptions={{
+                  color: color,
+                  weight: 2,
+                  fillColor: color,
+                  fillOpacity: 0.2,
+                  dashArray: '5, 5'
+                }}
+              >
+                <Popup minWidth={450} className="reko-diq-popup">
+                  {rekoDiqData ? (
+                    <RekoDiqPopup data={rekoDiqData} permit={permit} />
+                  ) : (
+                    <div className="p-4 text-slate-500 italic">No project data available.</div>
+                  )}
+                </Popup>
+              </Polygon>
+            );
+          })}
+
           {pointsWithCoords.map((r, i) => {
             const style = CATEGORY_COLORS[r.category] ?? CATEGORY_COLORS.Other;
             return (
@@ -168,26 +184,26 @@ export function HydrologyMap({ records, miningLeaseCoordinates = [] }: Hydrology
           <ul className="space-y-1.5 text-[0.8125rem]">
             <li className="flex items-center gap-2 font-semibold text-slate-800">
               <span
-                className="h-3 w-3 shrink-0 rounded-full border-2 border-cyan-700"
+                className="h-3 w-3 shrink-0 rounded-full border-2 border-green-700"
                 style={{ backgroundColor: CATEGORY_COLORS.Community.fill }}
               />
               Community
             </li>
             <li className="flex items-center gap-2 font-semibold text-slate-800">
               <span
-                className="h-3 w-3 shrink-0 rounded-full border-2 border-blue-700"
+                className="h-3 w-3 shrink-0 rounded-full border-2 border-orange-700"
                 style={{ backgroundColor: CATEGORY_COLORS.Security.fill }}
               />
               Security
             </li>
             <li className="flex items-center gap-2 font-semibold text-slate-800">
               <span
-                className="h-3 w-3 shrink-0 rounded-full border-2 border-amber-700"
+                className="h-3 w-3 shrink-0 rounded-full border-2 border-purple-700"
                 style={{ backgroundColor: CATEGORY_COLORS.Mining.fill }}
               />
               Mining
             </li>
-            {leasePointsWithCoords.length > 0 && (
+            {rekoDiqPolygons.length > 0 && (
               <li className="flex items-center gap-2 font-semibold text-slate-800">
                 <span
                   className="h-3 w-3 shrink-0 rounded-full border-2 border-red-700"

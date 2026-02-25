@@ -3,7 +3,14 @@ import { useFilters } from '../../context/FilterContext';
 import { countByDisorderType } from '../../utils/aggregates';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 
-const COLORS = ['#6366f1', '#8b5cf6', '#10b981'];
+const COLORS = [
+  '#6366f1', // Indigo
+  '#f59e0b', // Amber
+  '#10b981', // Emerald
+  '#ef4444', // Red
+  '#06b6d4', // Cyan
+  '#ec4899', // Pink
+];
 
 const chartWrapper =
   'rounded-[14px] border border-slate-200/90 bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-shadow hover:border-indigo-200 hover:shadow-[0_20px_50px_-15px_rgba(99,102,241,0.2)]';
@@ -16,7 +23,7 @@ export function DisorderTypePieChart() {
 
   return (
     <div className={chartWrapper}>
-      <h3 className={chartTitle}>Disorder type</h3>
+      <h3 className={chartTitle}>Disorder Type</h3>
       <ResponsiveContainer width="100%" height={260}>
         <PieChart>
           <Pie

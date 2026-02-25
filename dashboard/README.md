@@ -4,7 +4,7 @@ This template provides a minimal setup to get React working in Vite with HMR and
 
 ## Environment variables
 
-To show **live mineral resources news** (updates daily), set a GNews API key:
+To show **live Mineral Resources News** (updates daily), set a GNews API key:
 
 1. **Get an API key:** Sign up at [gnews.io/register](https://gnews.io/register) (free tier: 100 requests/day).
 2. **Create a `.env` file** in the **dashboard** folder (same folder as `package.json`).

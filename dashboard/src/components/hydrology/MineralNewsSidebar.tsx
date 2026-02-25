@@ -65,7 +65,7 @@ export function MineralNewsSidebar() {
   return (
     <div className="flex h-full min-h-0 min-w-0 flex-col rounded-xl border border-black bg-white p-4 shadow-sm transition hover:shadow-md hover:border-[#07406b]/30">
       <div className="flex shrink-0 items-center justify-between gap-2 pb-3">
-        <h4 className="shrink-0 text-xl font-bold text-slate-800">Mineral resources news</h4>
+        <h4 className="shrink-0 text-xl font-bold text-slate-800">Mineral Resources News</h4>
         <Link
           to="/news"
           className="shrink-0 text-sm font-medium text-[#07406b] hover:text-[#052d4d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#07406b]"

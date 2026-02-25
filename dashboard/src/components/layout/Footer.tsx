@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 const FOOTER_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/hydrology', label: 'Water & Reko Diq' },
-  { to: '/districts', label: 'District profiles' },
+  { to: '/districts', label: 'Demographics' },
   { to: '/dashboard', label: 'Events' },
   { to: '/news', label: 'Mineral news' },
 ] as const;
