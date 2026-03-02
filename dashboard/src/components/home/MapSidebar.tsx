@@ -1,7 +1,4 @@
 import type { BaseMapId, BaseLayerId, EnvLayerId } from '../../pages/HomePage';
-import { LAYER_YEAR_MAX, LAYER_YEAR_MIN } from '../../pages/HomePage';
-import { BaseLayerLegend } from './BaseLayerLegend';
-
 import type { HydrologyRecord } from '../../types/hydrology';
 import type { RekoDiqData } from '../../data/useRekoDiqData';
 
@@ -32,42 +29,13 @@ const BASE_MAPS: { id: BaseMapId; label: string }[] = [
 
 ];
 
-const BASE_LAYERS: { id: NonNullable<BaseLayerId>; label: string }[] = [
-  { id: 'lulc', label: 'Land Use Land Cover' },
-  { id: 'lst', label: 'Land Surface Temperature' },
-  { id: 'ndvi', label: 'Normalized Difference Vegetation Index' },
-  { id: 'ndbi', label: 'Normalized Difference Built-up Index' },
-  { id: 'elevation', label: 'Elevation' },
-];
-
-const ENV_LAYERS: { id: NonNullable<EnvLayerId>; label: string }[] = [
-  { id: 'minerals', label: 'Water' },
-  { id: 'districts', label: 'Demographics' },
-  { id: 'events', label: 'Incidents' },
-];
-
-const TIME_AWARE_LAYERS: BaseLayerId[] = ['ndvi', 'lst', 'lulc', 'ndbi'];
-
 export function MapSidebar({
   baseMap,
-  baseLayer,
-  envLayer,
-  layerYear,
   activeTab,
-  showRoads,
-  onShowRoadsChange,
-  onTabChange,
   onBaseMapChange,
-  onBaseLayerChange,
-  onEnvLayerChange,
-  onLayerYearChange,
 }: MapSidebarProps) {
-  const showYearSlider = baseLayer != null && TIME_AWARE_LAYERS.includes(baseLayer);
-
   const tabBase =
     'flex-1 rounded-lg border px-3 py-2 text-sm font-medium transition-all cursor-pointer';
-  const tabInactive =
-    'border-slate-200 bg-white text-slate-500 hover:border-[#07406b]/50 hover:bg-[#07406b]/10 hover:text-slate-800';
   const tabActive =
     'border-transparent bg-[#07406b] text-white shadow-md shadow-[#07406b]/35';
 

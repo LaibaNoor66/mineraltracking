@@ -1,6 +1,6 @@
 import { useState, useRef, useLayoutEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import type { BaseLayerId, EnvLayerId } from '../../pages/HomePage';
 import { LAYER_YEAR_MIN, LAYER_YEAR_MAX } from '../../pages/HomePage';
 import { BaseLayerLegend } from '../home/BaseLayerLegend';
@@ -36,7 +36,18 @@ export function TopNav(props: TopNavProps) {
     onLayerYearChange,
   } = props;
 
+  const navigate = useNavigate();
+  const location = useLocation();
   const [open, setOpen] = useState(false);
+
+  // When navigated to home with openEnvironment state, open the dropdown (and clear state)
+  useLayoutEffect(() => {
+    const state = location.state as { openEnvironment?: boolean } | null;
+    if (location.pathname === '/' && state?.openEnvironment) {
+      setOpen(true);
+      navigate('/', { replace: true, state: {} });
+    }
+  }, [location.pathname, location.state, navigate]);
   const btnRef = useRef<HTMLButtonElement | null>(null);
   const ddRef = useRef<HTMLDivElement | null>(null);
   const [pos, setPos] = useState<{
@@ -144,7 +155,14 @@ export function TopNav(props: TopNavProps) {
           ref={btnRef}
           type="button"
           className="ml-2 rounded-md px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900"
-          onClick={() => setOpen((s) => !s)}
+          onClick={() => {
+            const isHome = location.pathname === '/';
+            if (isHome) {
+              setOpen((s) => !s);
+            } else {
+              navigate('/', { state: { openEnvironment: true } });
+            }
+          }}
         >
           Environment
         </button>
