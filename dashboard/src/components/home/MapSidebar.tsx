@@ -83,57 +83,14 @@ export function MapSidebar({
       <div className="mb-4 flex shrink-0 gap-1">
         <button
           type="button"
-          className={`${tabBase} ${activeTab === 'map' ? tabActive : tabInactive}`}
-          onClick={() => onTabChange('map')}
+          className={`${tabBase} ${tabActive}`}
         >
           Map
-        </button>
-        <button
-          type="button"
-          className={`${tabBase} ${activeTab === 'layers' ? tabActive : tabInactive}`}
-          onClick={() => onTabChange('layers')}
-        >
-          Layers
-        </button>
-        <button
-          type="button"
-          className={`${tabBase} ${activeTab === 'environment' ? tabActive : tabInactive}`}
-          onClick={() => onTabChange('environment')}
-        >
-          Environment
         </button>
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-        {activeTab === 'environment' && (
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Environmental Layers
-            </span>
-            <div className="flex flex-col gap-1">
-              <button
-                type="button"
-                className={`${optionBase} ${envLayer === null ? optionActive : optionInactive}`}
-                onClick={() => onEnvLayerChange(null)}
-              >
-                None
-              </button>
-              {ENV_LAYERS.map(({ id, label }) => (
-                <button
-                  key={id}
-                  type="button"
-                  className={`${optionBase} ${envLayer === id ? optionActive : optionInactive}`}
-                  onClick={() => onEnvLayerChange(envLayer === id ? null : id)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            <p className="mt-4 text-[0.7rem] text-slate-400 italic leading-snug">
-              Select a layer to view specialized environmental data on the map. Click features on the map to see detailed descriptions.
-            </p>
-          </div>
-        )}
+        {/* Layers & Environment moved to top navigation dropdown */}
 
         {activeTab === 'map' && (
           <div className="flex flex-col gap-2">
@@ -155,73 +112,7 @@ export function MapSidebar({
           </div>
         )}
 
-        {activeTab === 'layers' && (
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Base layers
-            </span>
-            <div className="flex flex-col gap-1">
-              <button
-                type="button"
-                className={`${optionBase} ${baseLayer === null ? optionActive : optionInactive}`}
-                onClick={() => onBaseLayerChange(null)}
-              >
-                None
-              </button>
-              {BASE_LAYERS.map(({ id, label }) => (
-                <button
-                  key={id}
-                  type="button"
-                  className={`${optionBase} ${baseLayer === id ? optionActive : optionInactive}`}
-                  onClick={() => onBaseLayerChange(baseLayer === id ? null : id)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            <div className="mt-6 flex flex-col gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                Infrastructure
-              </span>
-              <button
-                type="button"
-                className={`${optionBase} ${showRoads ? optionActive : optionInactive}`}
-                onClick={() => onShowRoadsChange(!showRoads)}
-              >
-                Roads Network
-              </button>
-            </div>
-            {showYearSlider && (
-              <div className="mt-4 border-t border-slate-200 pt-4">
-                <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                  Compare by year
-                </span>
-                <div className="mt-1 flex items-center gap-2">
-                  <span className="text-xs text-slate-500">{LAYER_YEAR_MIN}</span>
-                  <input
-                    type="range"
-                    min={LAYER_YEAR_MIN}
-                    max={LAYER_YEAR_MAX}
-                    value={layerYear}
-                    onChange={(e) => onLayerYearChange(Number(e.target.value))}
-                    className="flex-1 accent-[#07406b]"
-                  />
-                  <span className="text-xs text-slate-500">{LAYER_YEAR_MAX}</span>
-                </div>
-                <div className="mt-1 text-sm font-semibold text-slate-900">Year: {layerYear}</div>
-              </div>
-            )}
-            {baseLayer && (
-              <div className="mt-4 border-t border-slate-200 pt-4">
-                {showYearSlider && (
-                  <p className="mb-2 text-xs text-slate-500">Showing data for year {layerYear}</p>
-                )}
-                <BaseLayerLegend layerId={baseLayer} />
-              </div>
-            )}
-          </div>
-        )}
+        {/* Layers & Environment moved to top navigation dropdown */}
       </div>
     </aside>
   );

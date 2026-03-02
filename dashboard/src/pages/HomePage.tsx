@@ -36,7 +36,16 @@ export function HomePage() {
   return (
     <div className="flex  min-h-screen flex-col bg-slate-50">
       <AppHeader title="Minerals Tracking and Consulting" showLogo />
-      <TopNav />
+      <TopNav
+        baseLayer={baseLayer}
+        envLayer={envLayer}
+        layerYear={layerYear}
+        showRoads={showRoads}
+        onShowRoadsChange={setShowRoads}
+        onBaseLayerChange={setBaseLayer}
+        onEnvLayerChange={setEnvLayer}
+        onLayerYearChange={setLayerYear}
+      />
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto md:flex-row">
         <MapSidebar
           baseMap={baseMap}
