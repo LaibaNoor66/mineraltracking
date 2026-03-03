@@ -9,7 +9,7 @@ interface AppHeaderProps {
 export function AppHeader({ title, showBack = false, showLogo = false }: AppHeaderProps) {
   const titleBlock = (
     <div className="flex flex-col items-center justify-center">
-      <h1 className="m-0 text-lg font-bold tracking-tight text-black sm:text-xl ">
+      <h1 className="m-0 text-base font-bold tracking-tight text-black sm:text-xl ">
         {title}
       </h1>
     </div>
@@ -17,7 +17,7 @@ export function AppHeader({ title, showBack = false, showLogo = false }: AppHead
 
   return (
     <header
-      className="relative shrink-0 border-b-2 border-[#07406b] px-4 py-4 sm:px-6"
+      className="relative shrink-0 border-b-2 border-[#07406b] px-3 py-3 sm:px-6 sm:py-4"
       style={{
         background: '#8ab84a',
         boxShadow: '0 4px 12px rgba(0,0,0,0.12)',

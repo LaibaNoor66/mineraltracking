@@ -96,7 +96,7 @@ export function DistrictsDashboard() {
         totalCount={districts.length}
       />
       <DistrictsKpiCards districts={filteredDistricts} />
-      <section className="mb-8">
+      <section className="mb-5 sm:mb-8">
         <DistrictsMap />
       </section>
       <DistrictsCharts districts={filteredDistricts} />

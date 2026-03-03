@@ -32,6 +32,20 @@ function FitMapToBalochistan() {
   return null;
 }
 
+/** Listens for popup open/close and notifies parent (so mobile can hide legend/layers when lease card is open). */
+function PopupOpenListener({ onOpen, onClose }: { onOpen: () => void; onClose: () => void }) {
+  const map = useMap();
+  useEffect(() => {
+    map.on('popupopen', onOpen);
+    map.on('popupclose', onClose);
+    return () => {
+      map.off('popupopen', onOpen);
+      map.off('popupclose', onClose);
+    };
+  }, [map, onOpen, onClose]);
+  return null;
+}
+
 interface HydrologyMapProps {
   records: HydrologyRecord[];
   miningLeaseCoordinates?: MiningLeaseCoordinate[];
@@ -41,6 +55,7 @@ interface HydrologyMapProps {
 export function HydrologyMap({ records, miningLeaseCoordinates = [], rekoDiqData }: HydrologyMapProps) {
   const [boundaryGeoJson, setBoundaryGeoJson] = useState<GeoJsonObject | null>(null);
   const [baseMap, setBaseMap] = useState<BaseMapId>('google-terrain');
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   useEffect(() => {
     fetch('/balochistan_boundary.geojson')
@@ -80,8 +95,10 @@ export function HydrologyMap({ records, miningLeaseCoordinates = [], rekoDiqData
           Water points & lease boundary
         </h3>
       </div>
-      <div className="relative min-h-[280px] min-w-0 max-w-full flex-1 overflow-visible rounded-[14px] border border-slate-200/90 shadow-[0_2px_8px_rgba(0,0,0,0.04)] sm:min-h-[360px] w-[calc(100%-16px)] mx-auto sm:w-full sm:mx-0">
-        <BaseMapSelector current={baseMap} onChange={setBaseMap} />
+      <div className="relative min-h-[280px] min-w-0 max-w-full flex-1 overflow-hidden rounded-[14px] border border-slate-200/90 shadow-[0_2px_8px_rgba(0,0,0,0.04)] sm:min-h-[360px] lg:min-h-[70vh] w-[calc(100%-16px)] mx-auto sm:w-full sm:mx-0">
+        <div className={isPopupOpen ? 'max-sm:hidden' : ''}>
+          <BaseMapSelector current={baseMap} onChange={setBaseMap} />
+        </div>
         <MapContainer
           center={[28.5, 65.5]}
           zoom={6}
@@ -101,6 +118,7 @@ export function HydrologyMap({ records, miningLeaseCoordinates = [], rekoDiqData
             />
           )}
           <FitMapToBalochistan />
+          <PopupOpenListener onOpen={() => setIsPopupOpen(true)} onClose={() => setIsPopupOpen(false)} />
 
           {rekoDiqPolygons.map(([permit, positions]) => {
             const p = permit.toUpperCase().replace(/\s/g, '');
@@ -175,7 +193,7 @@ export function HydrologyMap({ records, miningLeaseCoordinates = [], rekoDiqData
           })}
         </MapContainer>
         <div
-          className="absolute bottom-2 right-2 z-[1000] max-w-[calc(100%-1rem)] rounded-md border border-slate-200/90 bg-white/95 px-2 py-1.5 shadow-lg backdrop-blur-sm sm:bottom-4 sm:right-4 sm:rounded-lg sm:px-3 sm:py-2.5"
+          className={`absolute bottom-2 right-2 z-[1000] max-w-[calc(100%-1rem)] rounded-md border border-slate-200/90 bg-white/95 px-2 py-1.5 shadow-lg backdrop-blur-sm sm:bottom-4 sm:right-4 sm:rounded-lg sm:px-3 sm:py-2.5 ${isPopupOpen ? 'max-sm:hidden' : ''}`}
           aria-label="Map legend"
         >
           <div className="mb-1 text-[10px] font-bold uppercase tracking-wide text-slate-700 sm:mb-2 sm:text-sm">

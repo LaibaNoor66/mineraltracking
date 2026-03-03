@@ -64,6 +64,21 @@ function FitBounds({ geojson }: { geojson: GeoJsonObject | null }) {
   return null;
 }
 
+/** Force Leaflet to recalc size after container gets dimensions (fixes mobile/flex layout). */
+function MapSizeSync() {
+  const map = useMap();
+  useEffect(() => {
+    const t = setTimeout(() => map.invalidateSize(), 100);
+    const onResize = () => map.invalidateSize();
+    window.addEventListener('resize', onResize);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [map]);
+  return null;
+}
+
 function DistrictSidePanel({ district }: { district: DistrictProperties | null }) {
   if (!district) {
     return (
@@ -216,7 +231,7 @@ export function DistrictsMap() {
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-visible">
+    <div className="flex min-h-[520px] flex-col overflow-visible sm:min-h-0 sm:h-full">
       <div className="mb-2 shrink-0">
         <h3 className="text-xl font-bold tracking-tight text-slate-900">Districts</h3>
         <p className="mt-1 flex items-center gap-2 text-[0.8125rem] text-slate-600">
@@ -229,18 +244,22 @@ export function DistrictsMap() {
           Click any district to view details in the panel →
         </p>
       </div>
-      <div className="flex min-h-[320px] shrink-0 flex-col gap-4 overflow-visible sm:min-h-[400px] lg:h-[520px] lg:min-h-[440px] lg:max-h-[80vh] lg:flex-row">
-        <div className="relative min-h-[280px] min-w-0 flex-1 overflow-visible rounded-[14px] border border-slate-200/90 shadow-[0_2px_8px_rgba(0,0,0,0.04)] [&_.leaflet-interactive]:cursor-pointer sm:min-h-[360px]">
+      <div className="flex min-h-[480px] shrink-0 flex-col gap-3 overflow-visible sm:min-h-[400px] sm:gap-4 lg:h-[520px] lg:min-h-[440px] lg:max-h-[80vh] lg:flex-row">
+        <div className="relative flex min-h-[240px] min-w-0 flex-1 flex-col overflow-hidden rounded-[12px] border border-slate-200/90 shadow-[0_2px_8px_rgba(0,0,0,0.04)] [&_.leaflet-interactive]:cursor-pointer sm:min-h-[360px] sm:rounded-[14px]">
           <BaseMapSelector current={baseMap} onChange={setBaseMap} />
-          <MapContainer
-            center={[28.5, 65.5]}
-            zoom={6}
-            className="h-full w-full min-h-0 rounded-[14px]"
-            scrollWheelZoom
-            maxBounds={BALOCHISTAN_BOUNDS}
-            maxBoundsViscosity={1}
-          >
+          {/* Explicit height on mobile so Leaflet map container has a definite size and renders */}
+          <div className="h-[280px] min-h-0 flex-1 sm:h-full">
+            <MapContainer
+              center={[28.5, 65.5]}
+              zoom={6}
+              className="h-full w-full rounded-[14px]"
+              style={{ minHeight: 280 }}
+              scrollWheelZoom
+              maxBounds={BALOCHISTAN_BOUNDS}
+              maxBoundsViscosity={1}
+            >
             <FitBounds geojson={geojson} />
+            <MapSizeSync />
             <TileLayer
               attribution={BASE_MAP_URL_RECORD[baseMap].attribution}
               url={BASE_MAP_URL_RECORD[baseMap].url}
@@ -268,7 +287,8 @@ export function DistrictsMap() {
                 });
               }}
             />
-          </MapContainer>
+            </MapContainer>
+          </div>
           <div className="absolute bottom-4 left-4 z-[1000] rounded-lg border border-slate-200/90 bg-white/95 px-3 py-2.5 shadow-lg backdrop-blur-sm sm:left-auto sm:right-4">
             <ul className="space-y-1.5 text-[0.8125rem]">
               <li className="flex items-center gap-2 font-bold text-slate-800">
@@ -278,7 +298,7 @@ export function DistrictsMap() {
             </ul>
           </div>
         </div>
-        <aside className="flex min-h-[280px] w-full shrink-0 flex-col overflow-hidden lg:h-full lg:min-h-0 lg:w-[340px] xl:w-[380px]">
+        <aside className="flex min-h-[220px] w-full shrink-0 flex-col overflow-hidden sm:min-h-[280px] lg:h-full lg:min-h-0 lg:w-[340px] xl:w-[380px]">
           <DistrictSidePanel district={selectedDistrict} />
         </aside>
       </div>

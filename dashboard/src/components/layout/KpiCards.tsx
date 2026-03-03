@@ -37,7 +37,7 @@ export function KpiCards() {
   }, [displayEvents]);
 
   return (
-    <div className="mb-6 grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="mb-4 grid grid-cols-2 gap-2 sm:mb-6 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {kpis.map(({ label, value, icon: Icon }, i) => {
         const isExpanded = expanded === label;
         return (
@@ -49,17 +49,16 @@ export function KpiCards() {
             style={{
               animationDelay: `${i * 70}ms`,
               ...(isExpanded
-? {
-                backgroundColor: '#eff6ff',
-                borderColor: '#07406b',
-                transform: 'scale(1.1) translateY(-1rem)',
-                boxShadow: '0 24px 48px -12px rgba(7, 64, 107, 0.35)',
-              }
+                ? {
+                    backgroundColor: '#eff6ff',
+                    borderColor: '#07406b',
+                    boxShadow: '0 24px 48px -12px rgba(7, 64, 107, 0.35)',
+                  }
                 : {}),
             }}
-            className={`group animate-card-in relative overflow-visible rounded-[14px] border p-5 text-center opacity-0 shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-all duration-300 ease-out focus:outline focus:ring-2 focus:ring-[#07406b] focus:ring-offset-2 ${
+            className={`group animate-card-in relative overflow-visible rounded-[10px] border p-3 text-center opacity-0 shadow-[0_2px_6px_rgba(0,0,0,0.04)] transition-all duration-300 ease-out focus:outline focus:ring-2 focus:ring-[#07406b] focus:ring-offset-2 sm:rounded-[14px] sm:p-5 sm:shadow-[0_2px_8px_rgba(0,0,0,0.04)] ${
               isExpanded
-                ? 'z-10'
+                ? 'z-10 scale-[1.02] -translate-y-0.5 sm:scale-[1.1] sm:-translate-y-4'
                 : 'border-slate-200/90 bg-white hover:-translate-y-2 hover:scale-[1.03] hover:border-[#07406b]/50 hover:shadow-[0_24px_48px_-12px_rgba(7,64,107,0.25)] active:scale-[0.99]'
             }`}
           >
@@ -70,19 +69,19 @@ export function KpiCards() {
               aria-hidden
             />
             <div
-              className={`mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 ${iconBg[i]} ${isExpanded ? 'scale-110' : 'group-hover:scale-110'}`}
+              className={`mb-1.5 inline-flex h-9 w-9 items-center justify-center rounded-lg transition-transform duration-300 sm:mb-3 sm:h-12 sm:w-12 sm:rounded-xl ${iconBg[i]} ${isExpanded ? 'scale-110' : 'group-hover:scale-110'}`}
             >
-              <Icon className="shrink-0" size={22} />
+              <Icon className="h-4 w-4 shrink-0 sm:h-[22px] sm:w-[22px]" aria-hidden />
             </div>
-            <div className="text-[1.85rem] font-extrabold tracking-tight text-slate-900">
+            <div className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-[1.85rem]">
               {value}
             </div>
-            <div className="mt-1.5 text-[0.7rem] font-semibold uppercase tracking-wider text-slate-500">
+            <div className="mt-0.5 text-[0.6rem] font-semibold uppercase tracking-wider text-slate-500 sm:mt-1.5 sm:text-[0.7rem]">
               {label}
             </div>
             {isExpanded ? (
-              <div className="mt-4 rounded-lg bg-[#07406b]/15 p-3 text-left">
-                <p className="text-sm font-medium leading-relaxed text-slate-700">
+              <div className="mt-2 rounded-lg bg-[#07406b]/15 p-2 text-left sm:mt-4 sm:p-3">
+                <p className="text-xs font-medium leading-relaxed text-slate-700 sm:text-sm">
                   {DETAILS[label] ?? `Summary for ${label}.`}
                 </p>
               </div>

@@ -2,8 +2,8 @@ import { useMemo } from 'react';
 import type { HydrologyRecord } from '../../types/hydrology';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, PieChart, Pie, Cell, Legend } from 'recharts';
 
-const chartWrapper = 'rounded-xl border border-slate-200/90 bg-white p-5 shadow-sm';
-const chartTitle = 'mb-4 border-b border-slate-200 pb-2 text-lg font-bold tracking-tight text-slate-900';
+const chartWrapper = 'rounded-lg border border-slate-200/90 bg-white p-3 shadow-sm sm:rounded-xl sm:p-5';
+const chartTitle = 'mb-3 border-b border-slate-200 pb-2 text-base font-bold tracking-tight text-slate-900 sm:mb-4 sm:text-lg';
 
 const TOOLTIP_STYLE = { fontSize: 12, borderRadius: 8, border: '1px solid #e2e8f0' };
 const COLORS = ['#6366f1', '#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#ef4444'];
@@ -96,7 +96,7 @@ export function HydrologyCharts({ records, showCategoryChart = true, sidebar = f
   }, [records]);
 
   return (
-    <div className={sidebar ? 'flex flex-col gap-4' : 'grid gap-6 md:grid-cols-2'}>
+    <div className={sidebar ? 'flex flex-col gap-3 sm:gap-4' : 'grid gap-4 sm:gap-6 md:grid-cols-2'}>
       {showCategoryChart && categoryData.length > 0 && (
         <div className={chartWrapper}>
           <h3 className={chartTitle}>Water Points by Category</h3>

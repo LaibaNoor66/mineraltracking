@@ -102,15 +102,15 @@ export function HydrologyDashboard() {
       ) : (
         <>
       <HydrologyKpiCards records={filteredRecords} />
-      <section className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_480px] lg:gap-4 lg:items-stretch">
-        <div className="flex min-h-[280px] min-w-0 flex-col pt-3 sm:min-h-[420px] lg:min-h-[600px] lg:max-h-[88vh]">
+      <section className="mb-5 grid min-h-0 grid-cols-1 gap-3 sm:mb-8 sm:gap-4 lg:min-h-[88vh] lg:grid-cols-[1fr_minmax(320px,400px)] lg:gap-4 lg:items-stretch xl:grid-cols-[1fr_360px]">
+        <div className="flex min-h-[240px] min-w-0 flex-col pt-2 sm:min-h-[420px] sm:pt-3 lg:min-h-[78vh]">
           <HydrologyMap
             records={categoryFilter === 'Reko Diq' ? [] : filteredRecords}
             miningLeaseCoordinates={showMiningLeaseOnMap ? (rekoDiqData?.miningLeaseCoordinates ?? []) : []}
             rekoDiqData={rekoDiqData}
           />
         </div>
-        <aside className="flex min-h-[420px] w-full flex-col overflow-y-auto pt-4 sm:min-h-[520px] lg:min-h-[600px] lg:pt-14">
+        <aside className="flex min-h-[280px] w-full min-w-0 flex-col overflow-y-auto pt-3 sm:min-h-[520px] sm:pt-4 lg:min-h-0 lg:pt-14">
           <MineralNewsSidebar />
         </aside>
       </section>
