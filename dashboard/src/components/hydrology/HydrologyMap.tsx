@@ -80,7 +80,7 @@ export function HydrologyMap({ records, miningLeaseCoordinates = [], rekoDiqData
           Water points & lease boundary
         </h3>
       </div>
-      <div className="relative min-h-[280px] min-w-0 flex-1 overflow-visible rounded-[14px] border border-slate-200/90 shadow-[0_2px_8px_rgba(0,0,0,0.04)] sm:min-h-[360px]">
+      <div className="relative min-h-[280px] min-w-0 max-w-full flex-1 overflow-visible rounded-[14px] border border-slate-200/90 shadow-[0_2px_8px_rgba(0,0,0,0.04)] sm:min-h-[360px] w-[calc(100%-16px)] mx-auto sm:w-full sm:mx-0">
         <BaseMapSelector current={baseMap} onChange={setBaseMap} />
         <MapContainer
           center={[28.5, 65.5]}
@@ -175,41 +175,41 @@ export function HydrologyMap({ records, miningLeaseCoordinates = [], rekoDiqData
           })}
         </MapContainer>
         <div
-          className="absolute bottom-4 right-4 z-[1000] rounded-lg border border-slate-200/90 bg-white/95 px-3 py-2.5 shadow-lg backdrop-blur-sm"
+          className="absolute bottom-2 right-2 z-[1000] max-w-[calc(100%-1rem)] rounded-md border border-slate-200/90 bg-white/95 px-2 py-1.5 shadow-lg backdrop-blur-sm sm:bottom-4 sm:right-4 sm:rounded-lg sm:px-3 sm:py-2.5"
           aria-label="Map legend"
         >
-          <div className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-700">
+          <div className="mb-1 text-[10px] font-bold uppercase tracking-wide text-slate-700 sm:mb-2 sm:text-sm">
             Water points & lease boundary
           </div>
-          <ul className="space-y-1.5 text-[0.8125rem]">
-            <li className="flex items-center gap-2 font-semibold text-slate-800">
+          <ul className="space-y-0.5 text-[0.65rem] sm:space-y-1.5 sm:text-[0.8125rem]">
+            <li className="flex items-center gap-1.5 font-semibold text-slate-800 sm:gap-2">
               <span
-                className="h-3 w-3 shrink-0 rounded-full border-2 border-green-700"
+                className="h-2 w-2 shrink-0 rounded-full border border-green-700 sm:h-3 sm:w-3 sm:border-2"
                 style={{ backgroundColor: CATEGORY_COLORS.Community.fill }}
               />
               Community
             </li>
-            <li className="flex items-center gap-2 font-semibold text-slate-800">
+            <li className="flex items-center gap-1.5 font-semibold text-slate-800 sm:gap-2">
               <span
-                className="h-3 w-3 shrink-0 rounded-full border-2 border-orange-700"
+                className="h-2 w-2 shrink-0 rounded-full border border-orange-700 sm:h-3 sm:w-3 sm:border-2"
                 style={{ backgroundColor: CATEGORY_COLORS.Security.fill }}
               />
               Security
             </li>
-            <li className="flex items-center gap-2 font-semibold text-slate-800">
+            <li className="flex items-center gap-1.5 font-semibold text-slate-800 sm:gap-2">
               <span
-                className="h-3 w-3 shrink-0 rounded-full border-2 border-purple-700"
+                className="h-2 w-2 shrink-0 rounded-full border border-purple-700 sm:h-3 sm:w-3 sm:border-2"
                 style={{ backgroundColor: CATEGORY_COLORS.Mining.fill }}
               />
               Mining
             </li>
             {rekoDiqPolygons.length > 0 && (
-              <li className="flex items-center gap-2 font-semibold text-slate-800">
+              <li className="flex items-center gap-1.5 font-semibold text-slate-800 sm:gap-2">
                 <span
-                  className="h-3 w-3 shrink-0 rounded-full border-2 border-red-700"
+                  className="h-2 w-2 shrink-0 rounded-full border border-red-700 sm:h-3 sm:w-3 sm:border-2"
                   style={{ backgroundColor: MINING_LEASE_STYLE.fill }}
                 />
-                Reko Diq lease boundary
+                <span className="truncate">Reko Diq lease</span>
               </li>
             )}
           </ul>

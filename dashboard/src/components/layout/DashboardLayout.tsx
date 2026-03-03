@@ -13,7 +13,7 @@ export function DashboardLayout({ children, title = 'Events' }: DashboardLayoutP
     <div className="flex min-h-screen flex-col bg-slate-50">
       <AppHeader title={title} showBack />
       <TopNav />
-      <main className="min-h-0 flex-1 overflow-y-auto px-2 py-6 sm:px-3">
+      <main className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-6 sm:px-4">
         <div className="w-full space-y-8">
           {children}
         </div>
