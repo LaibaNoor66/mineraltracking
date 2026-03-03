@@ -233,23 +233,45 @@
   animation: card-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Reko Diq Popup Custom Styling */
+/* Reko Diq Popup Custom Styling - responsive for mobile */
+.reko-diq-popup.leaflet-popup {
+  min-width: 0 !important;
+  width: auto !important;
+}
+
 .reko-diq-popup .leaflet-popup-content-wrapper {
   padding: 0;
   padding-top: 6px;
-  padding-left: 16px;
+  padding-left: 14px;
+  padding-right: 14px;
   padding-bottom: 4px;
   border-radius: 12px;
-  max-height: min(88vh, 520px);
+  max-height: min(75vh, 420px);
   overflow-y: auto;
   overflow-x: visible;
+  max-width: min(calc(100vw - 32px), 320px);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .reko-diq-popup.leaflet-popup {
+    min-width: 450px !important;
+  }
+  .reko-diq-popup .leaflet-popup-content-wrapper {
+    padding-left: 16px;
+    padding-right: 0;
+    max-width: 520px;
+    max-height: min(88vh, 520px);
+  }
 }
 
 .reko-diq-popup .leaflet-popup-content {
   margin: 0;
-  width: auto !important;
+  width: 100% !important;
+  max-width: 100%;
   min-width: 0;
   overflow: visible;
+  box-sizing: border-box;
 }
 
 .reko-diq-popup .leaflet-popup-tip-container {

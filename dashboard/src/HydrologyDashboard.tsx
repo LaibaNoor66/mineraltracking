@@ -103,7 +103,7 @@ export function HydrologyDashboard() {
         <>
       <HydrologyKpiCards records={filteredRecords} />
       <section className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_480px] lg:gap-4 lg:items-stretch">
-        <div className="flex min-h-[420px] min-w-0 flex-col pt-3 sm:min-h-[520px] lg:min-h-[600px] lg:max-h-[88vh]">
+        <div className="flex min-h-[280px] min-w-0 flex-col pt-3 sm:min-h-[420px] lg:min-h-[600px] lg:max-h-[88vh]">
           <HydrologyMap
             records={categoryFilter === 'Reko Diq' ? [] : filteredRecords}
             miningLeaseCoordinates={showMiningLeaseOnMap ? (rekoDiqData?.miningLeaseCoordinates ?? []) : []}
