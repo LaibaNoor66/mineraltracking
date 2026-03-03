@@ -98,13 +98,14 @@
 .leaflet-popup-content-wrapper {
   border-radius: 12px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12), 0 2px 10px rgba(0, 0, 0, 0.08);
-  padding: 0;
-  overflow: hidden;
+  padding: 12px 14px 12px 14px;
+  overflow: visible;
 }
 
 .leaflet-popup-content {
   margin: 0;
   min-width: 0;
+  padding: 0;
 }
 
 .district-popup {
@@ -235,15 +236,50 @@
 /* Reko Diq Popup Custom Styling */
 .reko-diq-popup .leaflet-popup-content-wrapper {
   padding: 0;
-  overflow: hidden;
+  padding-top: 6px;
+  padding-left: 16px;
+  padding-bottom: 4px;
   border-radius: 12px;
+  max-height: min(88vh, 520px);
+  overflow-y: auto;
+  overflow-x: visible;
 }
 
 .reko-diq-popup .leaflet-popup-content {
   margin: 0;
   width: auto !important;
+  min-width: 0;
+  overflow: visible;
 }
 
 .reko-diq-popup .leaflet-popup-tip-container {
   display: none;
+}
+
+/* Keep popup close (X) button visible on all cards/popups */
+.leaflet-popup-content-wrapper {
+  position: relative;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  z-index: 10000;
+  width: 28px;
+  height: 28px;
+  font-size: 22px;
+  line-height: 28px;
+  color: #64748b;
+  opacity: 1;
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover {
+  color: #0f172a;
+}
+
+.reko-diq-popup .leaflet-container a.leaflet-popup-close-button {
+  top: 4px !important;
+  right: 4px !important;
+  z-index: 10001;
 }

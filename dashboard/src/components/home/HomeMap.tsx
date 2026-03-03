@@ -241,7 +241,7 @@ export function HomeMap({
                   }}
                 >
                   <Popup>
-                    <div className="min-w-[200px] text-xs">
+                    <div className="min-w-[200px] text-xs pl-px">
                       <div className="mb-1 border-b pb-1 font-bold text-slate-800 flex justify-between items-center">
                         <span>{r['Settlement Name'] || 'Unnamed Settlement'}</span>
                         <span className={`px-1.5 py-0.5 rounded-full text-[9px] text-white`} style={{ backgroundColor: fillColor }}>
@@ -312,7 +312,7 @@ export function HomeMap({
                       dashArray: '5, 5'
                     }}
                   >
-                    <Popup minWidth={450} className="reko-diq-popup">
+                    <Popup minWidth={450} className="reko-diq-popup" offset={[180, 380]} closeButton={false}>
                       <RekoDiqPopup data={rekoDiqData} permit={permit} />
                     </Popup>
                   </Polygon>
