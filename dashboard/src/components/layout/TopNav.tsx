@@ -35,6 +35,7 @@ export function TopNav(props: TopNavProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = useState(false);
+  const [openInfra, setOpenInfra] = useState(false);
 
   // When navigated to home with openEnvironment state, open the dropdown (and clear state)
   useLayoutEffect(() => {
@@ -46,6 +47,8 @@ export function TopNav(props: TopNavProps) {
   }, [location.pathname, location.state, navigate]);
   const btnRef = useRef<HTMLButtonElement | null>(null);
   const ddRef = useRef<HTMLDivElement | null>(null);
+  const infraBtnRef = useRef<HTMLButtonElement | null>(null);
+  const infraDdRef = useRef<HTMLDivElement | null>(null);
   const [pos, setPos] = useState<{
     left: number;
     top?: number;
@@ -53,7 +56,9 @@ export function TopNav(props: TopNavProps) {
     maxHeight?: number;
     openUp?: boolean;
   } | null>(null);
+  const [infraPos, setInfraPos] = useState<{ left: number; top: number; maxHeight: number } | null>(null);
   const DROPDOWN_WIDTH = 320;
+  const INFRA_DROPDOWN_WIDTH = 240;
   const DROPDOWN_MAX_HEIGHT = 420;
   const VIEWPORT_PAD = 16;
 
@@ -115,6 +120,33 @@ export function TopNav(props: TopNavProps) {
     };
   }, [open]);
 
+  useLayoutEffect(() => {
+    if (!openInfra || !infraBtnRef.current) return;
+    const updateInfraPos = () => {
+      const rect = infraBtnRef.current!.getBoundingClientRect();
+      const vw = window.innerWidth;
+      let left = rect.left + rect.width / 2 - INFRA_DROPDOWN_WIDTH / 2;
+      left = Math.max(VIEWPORT_PAD, Math.min(left, vw - INFRA_DROPDOWN_WIDTH - VIEWPORT_PAD));
+      const top = rect.bottom + 8;
+      setInfraPos({ left, top, maxHeight: 280 });
+    };
+    updateInfraPos();
+    window.addEventListener('resize', updateInfraPos);
+    window.addEventListener('scroll', updateInfraPos, true);
+    const onDocDown = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (infraBtnRef.current?.contains(target) || infraDdRef.current?.contains(target)) return;
+      setOpenInfra(false);
+    };
+    document.addEventListener('mousedown', onDocDown);
+    return () => {
+      window.removeEventListener('resize', updateInfraPos);
+      window.removeEventListener('scroll', updateInfraPos, true);
+      document.removeEventListener('mousedown', onDocDown);
+      setInfraPos(null);
+    };
+  }, [openInfra]);
+
   return (
     <nav
       aria-label="Main navigation"
@@ -157,6 +189,43 @@ export function TopNav(props: TopNavProps) {
           Environment
         </button>
 
+      {/* Infrastructure dropdown (Roads) - only when roads control is available (e.g. Home map) */}
+      {typeof onShowRoadsChange === 'function' && (
+        <div className="relative inline-block">
+          <button
+            ref={infraBtnRef}
+            type="button"
+            className="ml-1 rounded-md px-2 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900 sm:ml-2 sm:px-3 sm:py-2 sm:text-sm"
+            onClick={() => setOpenInfra((s) => !s)}
+          >
+            Infrastructure
+          </button>
+          {openInfra && typeof document !== 'undefined' && (() => {
+            const left = infraPos?.left ?? (infraBtnRef.current ? infraBtnRef.current.getBoundingClientRect().left : VIEWPORT_PAD);
+            const top = infraPos?.top ?? (infraBtnRef.current ? infraBtnRef.current.getBoundingClientRect().bottom + 8 : 80);
+            const dropdown = (
+              <div
+                ref={infraDdRef}
+                style={{ position: 'fixed', left, top, width: INFRA_DROPDOWN_WIDTH, maxHeight: infraPos?.maxHeight ?? 280, overflowY: 'auto' }}
+                className="z-[9999] rounded-md bg-white p-3 shadow-lg border border-slate-200"
+              >
+                <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">Infrastructure</span>
+                <div className="mt-2">
+                  <button
+                    type="button"
+                    className={`${optionBase} ${showRoads ? optionActive : optionInactive}`}
+                    onClick={() => { onShowRoadsChange?.(!showRoads); setOpenInfra(false); }}
+                  >
+                    Roads Network
+                  </button>
+                </div>
+              </div>
+            );
+            return createPortal(dropdown, document.body);
+          })()}
+        </div>
+      )}
+
         {open && typeof document !== 'undefined' && (() => {
           const left = pos?.left ?? VIEWPORT_PAD;
           const top = pos?.top ?? (btnRef.current ? btnRef.current.getBoundingClientRect().bottom + 8 : 80);
@@ -195,19 +264,6 @@ export function TopNav(props: TopNavProps) {
                         {label}
                       </button>
                     ))}
-                  </div>
-                </div>
-
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">Infrastructure</span>
-                  <div className="mt-1">
-                    <button
-                      type="button"
-                      className={`${optionBase} ${showRoads ? optionActive : optionInactive}`}
-                      onClick={() => onShowRoadsChange?.(!showRoads)}
-                    >
-                      Roads Network
-                    </button>
                   </div>
                 </div>
 
