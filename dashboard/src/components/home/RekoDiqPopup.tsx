@@ -243,7 +243,7 @@ export function RekoDiqPopup({ data, permit }: RekoDiqPopupProps) {
   };
 
   return (
-    <div className="w-full max-w-[min(calc(100vw-2rem),320px)] min-w-0 sm:min-w-[400px] sm:max-w-[600px] overflow-visible rounded-2xl bg-white shadow-2xl pl-1 sm:pl-0">
+    <div className="w-full max-w-[min(calc(100vw-2rem),320px)] min-w-0 sm:min-w-[400px] sm:max-w-[600px] lg:max-w-[700px] overflow-visible rounded-2xl bg-white shadow-2xl pl-1 sm:pl-0">
       <div className="relative bg-white border-b border-slate-100 pl-5 pr-10 py-2.5 sm:px-6 sm:py-3 sm:pr-12">
         <button
           type="button"
@@ -259,7 +259,7 @@ export function RekoDiqPopup({ data, permit }: RekoDiqPopupProps) {
         <p className="text-[11px] text-slate-500 font-medium mt-0.5 sm:text-[12.5px] sm:mt-1">Point 1 ({permit})</p>
       </div>
       
-      <div className="flex flex-col sm:flex-row h-[min(70vh,320px)] sm:h-[400px]">
+      <div className="flex flex-col sm:flex-row h-[min(70vh,320px)] sm:h-[400px] lg:min-h-[480px]">
         <div className="flex flex-row sm:flex-col w-full sm:w-[140px] sm:min-w-[140px] flex-shrink-0 bg-[#f8fafc] border-b sm:border-b-0 sm:border-r border-slate-100 overflow-x-auto sm:overflow-visible">
           {tabs.map((tab) => (
             <button

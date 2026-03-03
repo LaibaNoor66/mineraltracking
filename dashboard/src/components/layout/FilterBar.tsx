@@ -3,7 +3,7 @@ import { useFilters } from '../../context/FilterContext';
 import { ChevronDown, Filter, X } from 'lucide-react';
 
 const triggerBase =
-  'flex w-full flex-col items-start gap-1 border-none bg-white px-5 py-4 text-left cursor-pointer transition-colors hover:bg-indigo-500/10';
+  'flex w-full flex-col items-start gap-1 border-none bg-white px-3 py-3 text-left cursor-pointer transition-colors hover:bg-indigo-500/10 sm:px-5 sm:py-4';
 const triggerOpen = 'bg-indigo-500/10';
 const dropdownClass =
   'absolute left-0 right-0 top-full z-[100] mt-1 max-h-[280px] flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white p-4 shadow-xl';
@@ -195,7 +195,7 @@ export function FilterBar() {
 
   return (
     <div className="mb-6 overflow-visible rounded-[14px] border border-slate-200/90 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-shadow hover:border-indigo-200 hover:shadow-[0_20px_50px_-15px_rgba(99,102,241,0.2)]">
-      <div className="flex items-center justify-between border-b border-slate-200 bg-gradient-to-b from-slate-50 to-slate-100/80 px-3 py-3 sm:px-5">
+      <div className="flex items-center justify-between border-b border-slate-200 bg-gradient-to-b from-slate-50 to-slate-100/80 px-3 py-2.5 sm:px-5 sm:py-3">
         <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-500">
           <Filter size={18} className="text-indigo-500" />
           Filters

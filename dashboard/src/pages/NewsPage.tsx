@@ -31,21 +31,21 @@ function ArticleCard({
     <button
       type="button"
       onClick={onClick}
-      className="w-full rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:scale-[1.02] hover:border-[#07406b]/40 hover:shadow-md focus:outline focus:ring-2 focus:ring-[#07406b] focus:ring-offset-2"
+      className="w-full rounded-lg border border-slate-200 bg-white p-3 text-left shadow-sm transition hover:scale-[1.02] hover:border-[#07406b]/40 hover:shadow-md focus:outline focus:ring-2 focus:ring-[#07406b] focus:ring-offset-2 sm:rounded-xl sm:p-4"
     >
       {hasImage ? (
         <img
           src={article.image}
           alt=""
-          className="mb-3 h-40 w-full rounded-lg object-cover"
+          className="mb-2 h-28 w-full rounded-lg object-cover sm:mb-3 sm:h-40"
           onError={() => onImageError(article.url)}
         />
       ) : (
-        <div className="mb-3 flex h-40 w-full items-center justify-center rounded-lg bg-slate-100 text-sm font-medium uppercase text-slate-400">
+        <div className="mb-2 flex h-28 w-full items-center justify-center rounded-lg bg-slate-100 text-xs font-medium uppercase text-slate-400 sm:mb-3 sm:h-40 sm:text-sm">
           News
         </div>
       )}
-      <h3 className="text-lg font-bold text-slate-900 line-clamp-2">
+      <h3 className="text-base font-bold text-slate-900 line-clamp-2 sm:text-lg">
         {article.title}
       </h3>
       <p className="mt-1.5 line-clamp-2 text-sm text-slate-600">
@@ -80,7 +80,7 @@ export function NewsPage() {
       <TopNav />
       <div className="border-b-2 border-slate-200 bg-white" aria-hidden />
 
-      <main className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
+      <main className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
         <div className="mx-auto max-w-5xl">
           {error && (
             <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
@@ -88,9 +88,9 @@ export function NewsPage() {
             </div>
           )}
           {loading ? (
-            <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-3 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div key={i} className="skeleton h-48 rounded-xl" />
+                <div key={i} className="skeleton h-40 rounded-lg sm:h-48 sm:rounded-xl" />
               ))}
             </div>
           ) : (
@@ -109,7 +109,7 @@ export function NewsPage() {
                   No articles yet. Set <code className="rounded bg-slate-100 px-1">VITE_GNEWS_API_KEY</code> in .env (local) or in Vercel env vars and redeploy, then click Refresh to load news.
                 </p>
               ) : (
-                <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-3 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {gridArticles.map((article, i) => (
                     <ArticleCard
                       key={`${article.url}-${i}`}

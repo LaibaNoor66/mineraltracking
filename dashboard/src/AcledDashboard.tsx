@@ -14,16 +14,16 @@ function DashboardContent() {
     <>
       <FilterBar />
       <KpiCards />
-      <div className="mb-6 flex flex-col gap-4 sm:gap-6">
-        <div className="grid min-h-[480px] gap-4 sm:gap-6 md:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)] md:[grid-template-rows:minmax(420px,55vh)]">
-          <div className="flex min-h-[300px] min-w-0 flex-col overflow-hidden md:min-h-0">
+      <div className="mb-4 flex flex-col gap-3 sm:mb-6 sm:gap-6">
+        <div className="grid min-h-[280px] gap-3 sm:min-h-[480px] sm:gap-6 md:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)] md:[grid-template-rows:minmax(420px,55vh)]">
+          <div className="flex min-h-[240px] min-w-0 flex-col overflow-hidden sm:min-h-[300px] md:min-h-0">
             <EventsMap />
           </div>
           <div className="flex min-h-0 flex-col overflow-hidden">
             <EventsOverTimeChart />
           </div>
         </div>
-        <div className="grid gap-4 sm:gap-6 md:grid-cols-2 [grid-template-rows:minmax(240px,1fr)]">
+        <div className="grid gap-3 sm:gap-6 md:grid-cols-2 [grid-template-rows:minmax(200px,1fr)] sm:[grid-template-rows:minmax(240px,1fr)]">
           <div className="min-h-0 overflow-hidden">
             <FatalitiesOverTimeChart />
           </div>

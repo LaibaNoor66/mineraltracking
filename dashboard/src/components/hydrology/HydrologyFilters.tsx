@@ -56,7 +56,7 @@ export function HydrologyFilters({
   resultCount,
 }: HydrologyFiltersProps) {
   return (
-    <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-slate-200/90 bg-white px-3 py-4 shadow-sm sm:gap-x-8 sm:px-5">
+    <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2.5 rounded-lg border border-slate-200/90 bg-white px-3 py-3 shadow-sm sm:mb-6 sm:gap-x-8 sm:gap-y-3 sm:rounded-xl sm:px-5 sm:py-4">
       <FilterPills
         label="Category"
         options={CATEGORY_OPTIONS}

@@ -13,7 +13,7 @@ export function Footer() {
 
   return (
     <footer
-      className="shrink-0 border-t border-slate-700/30 px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14"
+      className="shrink-0 border-t border-slate-700/30 px-3 py-6 sm:px-6 sm:py-12 lg:px-8 lg:py-14"
       style={{
         background: '#8ab84a',
         boxShadow: '0 -4px 12px rgba(0,0,0,0.08)',
@@ -22,14 +22,14 @@ export function Footer() {
     >
       <div className="mx-auto max-w-6xl">
         {/* Three columns: Logo + description | Quick Links | Contact Info */}
-        <div className="grid grid-cols-1 gap-8 pb-8 md:grid-cols-3 md:gap-10">
+        <div className="grid grid-cols-1 gap-6 pb-6 sm:gap-8 sm:pb-8 md:grid-cols-3 md:gap-10">
           {/* Left: Logo and description */}
           <div className="flex flex-col gap-4 text-left">
             <Link to="/" className="inline-flex flex-col gap-2 self-start" aria-label="Home">
               <img
                 src="/mtc-logo.png"
                 alt=""
-                className="h-20 w-auto max-w-[260px] object-contain object-left sm:h-24 sm:max-w-[300px]"
+                className="h-16 w-auto max-w-[200px] object-contain object-left sm:h-24 sm:max-w-[300px]"
               />
               <span className="text-lg font-bold tracking-tight text-black">
                 Minerals Tracking & Consulting
@@ -104,7 +104,7 @@ export function Footer() {
         <div className="border-t border-black/20" aria-hidden />
 
         {/* Bottom: Copyright centered */}
-        <div className="pt-6 text-center text-sm text-black/80">
+        <div className="pt-4 text-center text-xs text-black/80 sm:pt-6 sm:text-sm">
           © {new Date().getFullYear()} Minerals Tracking and Consulting. All rights reserved.
         </div>
       </div>

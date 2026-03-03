@@ -16,8 +16,8 @@ import {
   Cell,
 } from 'recharts';
 
-const chartWrapper = 'rounded-xl border-2 border-slate-200 bg-white p-3 shadow-sm sm:p-5';
-const chartTitle = 'mb-4 border-b-2 border-slate-200 pb-2 text-lg font-bold tracking-tight text-slate-900';
+const chartWrapper = 'rounded-lg border-2 border-slate-200 bg-white p-3 shadow-sm sm:rounded-xl sm:p-5';
+const chartTitle = 'mb-3 border-b-2 border-slate-200 pb-2 text-base font-bold tracking-tight text-slate-900 sm:mb-4 sm:text-lg';
 
 const TOOLTIP_STYLE = { fontSize: 12, borderRadius: 8, border: '1px solid #e2e8f0', padding: '8px 12px' };
 
@@ -79,7 +79,7 @@ export function DistrictsCharts({ districts }: DistrictsChartsProps) {
   }, [districts]);
 
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
       <div className={chartWrapper}>
         <h3 className={chartTitle}>Population by District (Top 12)</h3>
         <ResponsiveContainer width="100%" height={280}>

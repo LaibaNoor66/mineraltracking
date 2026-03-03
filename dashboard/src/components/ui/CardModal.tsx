@@ -70,7 +70,7 @@ export function CardModal({ open, onClose, children, maxWidth = 'lg' }: CardModa
       />
       {/* Panel - zoom in */}
       <div
-        className={`relative w-full ${maxWidthClass} max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xl transition-all duration-200 ${
+        className={`relative w-full ${maxWidthClass} max-h-[90vh] overflow-y-auto rounded-xl border border-slate-200/90 bg-white p-4 shadow-2xl transition-all duration-200 sm:rounded-2xl sm:p-6 ${
           visible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
         }`}
         onClick={(e) => e.stopPropagation()}
@@ -78,12 +78,12 @@ export function CardModal({ open, onClose, children, maxWidth = 'lg' }: CardModa
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus:outline focus:ring-2 focus:ring-indigo-500"
+          className="absolute right-3 top-3 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus:outline focus:ring-2 focus:ring-indigo-500 sm:right-4 sm:top-4"
           aria-label="Close"
         >
           <X size={20} />
         </button>
-        <div className="pr-8">{children}</div>
+        <div className="pr-7 sm:pr-8">{children}</div>
       </div>
     </div>
   );
