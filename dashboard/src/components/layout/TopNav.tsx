@@ -1,18 +1,16 @@
 import { useState, useRef, useLayoutEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
-import type { BaseLayerId, EnvLayerId } from '../../pages/HomePage';
+import type { BaseLayerId } from '../../pages/HomePage';
 import { LAYER_YEAR_MIN, LAYER_YEAR_MAX } from '../../pages/HomePage';
 import { BaseLayerLegend } from '../home/BaseLayerLegend';
 
 type TopNavProps = {
   baseLayer?: BaseLayerId;
-  envLayer?: EnvLayerId;
   layerYear?: number;
   showRoads?: boolean;
   onShowRoadsChange?: (v: boolean) => void;
   onBaseLayerChange?: (id: BaseLayerId) => void;
-  onEnvLayerChange?: (id: EnvLayerId) => void;
   onLayerYearChange?: (y: number) => void;
 };
 
@@ -27,12 +25,10 @@ const NAV_LINKS = [
 export function TopNav(props: TopNavProps) {
   const {
     baseLayer,
-    envLayer,
     layerYear,
     showRoads,
     onShowRoadsChange,
     onBaseLayerChange,
-    onEnvLayerChange,
     onLayerYearChange,
   } = props;
 
@@ -67,12 +63,6 @@ export function TopNav(props: TopNavProps) {
     { id: 'ndvi', label: 'Normalized Difference Vegetation Index' },
     { id: 'ndbi', label: 'Normalized Difference Built-up Index' },
     { id: 'elevation', label: 'Elevation' },
-  ];
-
-  const ENV_LAYERS: { id: NonNullable<EnvLayerId>; label: string }[] = [
-    { id: 'minerals', label: 'Water' },
-    { id: 'districts', label: 'Demographics' },
-    { id: 'events', label: 'Incidents' },
   ];
 
   const TIME_AWARE_LAYERS: BaseLayerId[] = ['ndvi', 'lst', 'lulc', 'ndbi'];
@@ -201,29 +191,6 @@ export function TopNav(props: TopNavProps) {
                         type="button"
                         className={`${optionBase} ${baseLayer === id ? optionActive : optionInactive}`}
                         onClick={() => onBaseLayerChange?.(baseLayer === id ? null : id)}
-                      >
-                        {label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">Environmental layers</span>
-                  <div className="mt-1 grid grid-cols-1 gap-1">
-                    <button
-                      type="button"
-                      className={`${optionBase} ${envLayer === null ? optionActive : optionInactive}`}
-                      onClick={() => onEnvLayerChange?.(null)}
-                    >
-                      None
-                    </button>
-                    {ENV_LAYERS.map(({ id, label }) => (
-                      <button
-                        key={id}
-                        type="button"
-                        className={`${optionBase} ${envLayer === id ? optionActive : optionInactive}`}
-                        onClick={() => onEnvLayerChange?.(envLayer === id ? null : id)}
                       >
                         {label}
                       </button>
