@@ -38,12 +38,10 @@ export function HomePage() {
       <AppHeader title="Minerals Tracking and Consulting" showLogo />
       <TopNav
         baseLayer={baseLayer}
-        envLayer={envLayer}
         layerYear={layerYear}
         showRoads={showRoads}
         onShowRoadsChange={setShowRoads}
         onBaseLayerChange={setBaseLayer}
-        onEnvLayerChange={setEnvLayer}
         onLayerYearChange={setLayerYear}
       />
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto md:flex-row">
