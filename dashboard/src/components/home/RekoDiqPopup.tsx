@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useMap } from 'react-leaflet';
 import type { RekoDiqData } from '../../data/useRekoDiqData';
 
 interface RekoDiqPopupProps {
@@ -7,6 +8,7 @@ interface RekoDiqPopupProps {
 }
 
 export function RekoDiqPopup({ data, permit }: RekoDiqPopupProps) {
+  const map = useMap();
   const [activeTab, setActiveTab] = useState<'status' | 'companies' | 'valuation' | 'consultants' | 'resources' | 'legal'>('status');
 
   const tabs = [
@@ -241,19 +243,29 @@ export function RekoDiqPopup({ data, permit }: RekoDiqPopupProps) {
   };
 
   return (
-    <div className="min-w-[480px] max-w-[600px] overflow-hidden rounded-2xl bg-white shadow-2xl">
-      <div className="bg-white border-b border-slate-100 px-6 py-5">
+    <div className="min-w-[520px] max-w-[600px] overflow-visible rounded-2xl bg-white shadow-2xl">
+      <div className="relative bg-white border-b border-slate-100 px-6 py-3 pr-12">
+        <button
+          type="button"
+          onClick={() => map.closePopup()}
+          className="absolute right-3 top-4 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus:outline focus:ring-2 focus:ring-[#07406b]"
+          aria-label="Close"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
         <h3 className="text-[18px] font-bold text-slate-900 tracking-tight">Reko Dik</h3>
         <p className="text-[12.5px] text-slate-500 font-medium mt-1">Point 1 ({permit})</p>
       </div>
       
-      <div className="flex h-[360px]">
-        <div className="w-[140px] flex-shrink-0 bg-[#f8fafc] border-r border-slate-100 flex flex-col pt-4">
+      <div className="flex h-[400px]">
+        <div className="w-[160px] min-w-[160px] flex-shrink-0 bg-[#f8fafc] border-r border-slate-100 flex flex-col pt-2 pl-3 overflow-visible">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-6 py-3.5 text-left text-[12px] font-bold transition-all relative
+              className={`px-4 py-3.5 text-left text-[12px] font-bold transition-all relative whitespace-nowrap
                 ${activeTab === tab.id 
                   ? 'text-[#f59e0b] bg-white translate-x-[1px]' 
                   : 'text-slate-400 hover:text-slate-600 hover:bg-slate-200/30'}`}
@@ -266,7 +278,7 @@ export function RekoDiqPopup({ data, permit }: RekoDiqPopupProps) {
           ))}
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 custom-scrollbar bg-white">
+        <div className="flex-1 overflow-y-auto p-5 pt-4 pb-4 custom-scrollbar bg-white">
           {renderContent()}
         </div>
       </div>

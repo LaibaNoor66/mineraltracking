@@ -74,13 +74,13 @@ export function HydrologyMap({ records, miningLeaseCoordinates = [], rekoDiqData
   }, [miningLeaseCoordinates]);
 
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden">
+    <div className="flex h-full min-h-0 flex-col overflow-visible">
       <div className="mb-2 shrink-0">
         <h3 className="text-xl font-bold tracking-tight text-slate-900">
           Water points & lease boundary
         </h3>
       </div>
-      <div className="relative min-h-[280px] min-w-0 flex-1 overflow-hidden rounded-[14px] border border-slate-200/90 shadow-[0_2px_8px_rgba(0,0,0,0.04)] sm:min-h-[360px]">
+      <div className="relative min-h-[280px] min-w-0 flex-1 overflow-visible rounded-[14px] border border-slate-200/90 shadow-[0_2px_8px_rgba(0,0,0,0.04)] sm:min-h-[360px]">
         <BaseMapSelector current={baseMap} onChange={setBaseMap} />
         <MapContainer
           center={[28.5, 65.5]}
@@ -125,7 +125,7 @@ export function HydrologyMap({ records, miningLeaseCoordinates = [], rekoDiqData
                   dashArray: '5, 5'
                 }}
               >
-                <Popup minWidth={450} className="reko-diq-popup">
+                <Popup minWidth={450} className="reko-diq-popup" offset={[180, 380]} closeButton={false}>
                   {rekoDiqData ? (
                     <RekoDiqPopup data={rekoDiqData} permit={permit} />
                   ) : (
@@ -151,7 +151,7 @@ export function HydrologyMap({ records, miningLeaseCoordinates = [], rekoDiqData
                 }}
               >
                 <Popup>
-                  <div className="min-w-[200px] max-w-[280px] max-h-[min(70vh,360px)] overflow-y-auto text-sm leading-snug">
+                  <div className="min-w-[200px] max-w-[280px] max-h-[min(70vh,360px)] overflow-y-auto text-sm leading-snug pl-px">
                     <span className="inline-block rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
                       {r.category}
                     </span>
